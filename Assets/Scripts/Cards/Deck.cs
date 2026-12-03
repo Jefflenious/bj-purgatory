@@ -1,0 +1,70 @@
+using System.Collections.Generic;
+using System;
+
+public class Deck
+{
+    public List<Card> Cards { get; private set; }
+
+    public Deck()
+    {
+        Cards = new List<Card>();
+
+        CreateDeck();
+    }
+
+    private void CreateDeck()
+    {
+        foreach (CardSuit suit in System.Enum.GetValues(typeof(CardSuit)))
+        {
+            foreach (CardRank rank in System.Enum.GetValues(typeof(CardRank)))
+            {
+                int value = GetCardValue(rank);
+
+                Card card = new Card(suit, rank, value);
+
+                Cards.Add(card);
+            }
+        }
+    }
+
+    private int GetCardValue(CardRank rank)
+    {
+        if (rank == CardRank.Ace)
+            return 11;
+
+        if (rank == CardRank.Jack ||
+            rank == CardRank.Queen ||
+            rank == CardRank.King)
+            return 10;
+
+        return (int)rank + 1;
+    }
+
+    public void Shuffle()
+    {
+        for (int i = Cards.Count - 1; i > 0; i--)
+        {
+            int randomIndex = UnityEngine.Random.Range(0, i + 1);
+
+            Card temp = Cards[i];
+
+            Cards[i] = Cards[randomIndex];
+
+            Cards[randomIndex] = temp;
+        }
+    }
+
+    public Card DealCard()
+    {
+        if (Cards.Count == 0)
+        {
+            return null;
+        }
+
+        Card card = Cards[0];
+
+        Cards.RemoveAt(0);
+
+        return card;
+    }
+}
