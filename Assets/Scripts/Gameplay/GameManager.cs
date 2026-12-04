@@ -7,13 +7,17 @@ public class GameManager : MonoBehaviour
 {
     public GameView view;
     private BankManager Banker;
-    public TableManager table;
+    private TableManager table;
+    private List<Chip> testChips;
     [SerializeField] private CardViewManager cardViewManager;
     void Start()
     {
+        testChips = new List<Chip>();
+        for(int i = 0; i < 10000; i++)
+        {testChips.Add(new Chip(ChipType.White));}
         table = new TableManager(ChipType.White);
         Banker = new BankManager();
-        Banker.TransferChips(100000, ChipType.White);
+        Banker.ReceieveChips(testChips);
     }
 
     private void StartRound()

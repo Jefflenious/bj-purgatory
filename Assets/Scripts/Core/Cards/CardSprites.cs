@@ -7,6 +7,7 @@ using UnityEngine;
 public class CardSprites : ScriptableObject
 {
     public Sprite[] cardSprites;
+    public Sprite cardBackSprite;
 
     public Sprite GetSprite(Card card)
     {

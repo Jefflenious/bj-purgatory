@@ -55,12 +55,10 @@ public class Round
     {
         if(isDealer)
             for(int i = 0; i < rules.DealerStartingCards; i++)
-                {bool h = rules.DealerStartingHiddenCards > i;
-                p.AddCard(Shoe.DealCard(h));}
+                {p.AddCard(Shoe.DealCard(rules.DealerStartingHiddenCards > i));}
         else
             for(int i = 0; i < rules.PlayerStartingCards; i++)
-                {bool h = rules.PlayerStartingHiddenCards > i;
-                p.AddCard(Shoe.DealCard(h));}         
+                {p.AddCard(Shoe.DealCard(rules.PlayerStartingHiddenCards > i));}         
     }
     private void InitializeNewRound()
         {foreach(Hand p in Players)
@@ -103,7 +101,13 @@ public class Round
     }
     private void PlayerTurn()
     {
-        RoundState = GameStates.PlayersTurn;
+        foreach (Hand p in Players)
+            if (p.Status == HandStatus.Active)
+            {
+                RoundState = GameStates.PlayersTurn;
+                return;
+            }
+        JudgeFinalResults();
     }
     
     private void DealerTurn()

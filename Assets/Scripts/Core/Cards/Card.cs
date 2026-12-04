@@ -36,5 +36,6 @@ public class Card
         Suit = suit;
         Rank = rank;
         Value = value;
+        Hidden = false;
     }
 }

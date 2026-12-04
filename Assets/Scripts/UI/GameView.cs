@@ -20,7 +20,7 @@ public class GameView : MonoBehaviour
         if(p == HandStatus.Win)
             resultText.text = "Win!";
         else if(p == HandStatus.Lose)
-            resultText.text = "Bust!";
+            resultText.text = "Lose!";
         else if(p == HandStatus.Draw)
             resultText.text = "Push!";
         else

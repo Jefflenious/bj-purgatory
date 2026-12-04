@@ -9,10 +9,10 @@ public class ChipBank
         {Chips = new List<Chip>(); BankType = chip.Type;}
     public bool getChips(List<Chip> incomingchips)
         {
-            foreach (Chip c in incomingchips)
-                if (c.Type != BankType) return false;
-            Chips.AddRange(incomingchips);
-            return true;
+        foreach (Chip c in incomingchips)
+            if (c.Type != BankType) return false;
+        Chips.AddRange(incomingchips);
+        return true;
         }
     public List<Chip> sendChips(int outgoingchips)
         {List<Chip> c = Chips.GetRange(Chips.Count - outgoingchips, outgoingchips);
