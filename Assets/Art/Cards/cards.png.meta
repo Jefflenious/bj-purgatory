@@ -102,7 +102,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: cards_0
+      name: Ace_Hearts
       rect:
         serializedVersion: 2
         x: 0
@@ -124,7 +124,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_1
+      name: Two_Hearts
       rect:
         serializedVersion: 2
         x: 48
@@ -146,7 +146,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_2
+      name: Three_Hearts
       rect:
         serializedVersion: 2
         x: 96
@@ -168,10 +168,10 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_3
+      name: Four_Hearts
       rect:
         serializedVersion: 2
-        x: 144
+        x: 145
         y: 321
         width: 48
         height: 64
@@ -190,11 +190,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_4
+      name: Five_Hearts
       rect:
         serializedVersion: 2
-        x: 192
-        y: 321
+        x: 193
+        y: 320
         width: 48
         height: 64
       alignment: 0
@@ -212,7 +212,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_5
+      name: Six_Hearts
       rect:
         serializedVersion: 2
         x: 240
@@ -234,7 +234,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_6
+      name: Seven_Hearts
       rect:
         serializedVersion: 2
         x: 288
@@ -256,7 +256,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_7
+      name: Eight_Hearts
       rect:
         serializedVersion: 2
         x: 336
@@ -278,10 +278,10 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_8
+      name: Nine_Hearts
       rect:
         serializedVersion: 2
-        x: 384
+        x: 385
         y: 321
         width: 48
         height: 64
@@ -300,7 +300,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_9
+      name: Ten_Hearts
       rect:
         serializedVersion: 2
         x: 432
@@ -322,7 +322,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_10
+      name: Jack_Hearts
       rect:
         serializedVersion: 2
         x: 480
@@ -344,7 +344,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_11
+      name: Queen_Hearts
       rect:
         serializedVersion: 2
         x: 528
@@ -366,7 +366,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_12
+      name: King_Hearts
       rect:
         serializedVersion: 2
         x: 576
@@ -388,7 +388,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_13
+      name: Joker_Red
       rect:
         serializedVersion: 2
         x: 624
@@ -410,7 +410,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_14
+      name: Joker_Black
       rect:
         serializedVersion: 2
         x: 672
@@ -432,10 +432,10 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_15
+      name: Ace_Diamonds
       rect:
         serializedVersion: 2
-        x: 0
+        x: 1
         y: 257
         width: 48
         height: 64
@@ -454,7 +454,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_16
+      name: Two_Diamonds
       rect:
         serializedVersion: 2
         x: 48
@@ -476,7 +476,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_17
+      name: Three_Diamonds
       rect:
         serializedVersion: 2
         x: 96
@@ -498,7 +498,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_18
+      name: Four_Diamonds
       rect:
         serializedVersion: 2
         x: 144
@@ -520,7 +520,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_19
+      name: Five_Diamonds
       rect:
         serializedVersion: 2
         x: 192
@@ -542,7 +542,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_20
+      name: Six_Diamonds
       rect:
         serializedVersion: 2
         x: 240
@@ -564,7 +564,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_21
+      name: Seven_Diamonds
       rect:
         serializedVersion: 2
         x: 288
@@ -586,7 +586,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_22
+      name: Eight_Diamonds
       rect:
         serializedVersion: 2
         x: 336
@@ -608,7 +608,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_23
+      name: Nine_Diamonds
       rect:
         serializedVersion: 2
         x: 384
@@ -630,7 +630,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_24
+      name: Ten_Diamonds
       rect:
         serializedVersion: 2
         x: 432
@@ -652,10 +652,10 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_25
+      name: Jack_Diamonds
       rect:
         serializedVersion: 2
-        x: 480
+        x: 479
         y: 257
         width: 48
         height: 64
@@ -674,11 +674,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_26
+      name: Queen_Diamonds
       rect:
         serializedVersion: 2
         x: 528
-        y: 257
+        y: 258
         width: 48
         height: 64
       alignment: 0
@@ -696,11 +696,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_27
+      name: King_Diamonds
       rect:
         serializedVersion: 2
-        x: 576
-        y: 257
+        x: 578
+        y: 255
         width: 48
         height: 64
       alignment: 0
@@ -718,7 +718,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_28
+      name: Ace_Clubs
       rect:
         serializedVersion: 2
         x: 0
@@ -740,7 +740,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_29
+      name: Two_Clubs
       rect:
         serializedVersion: 2
         x: 48
@@ -762,7 +762,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_30
+      name: Three_Clubs
       rect:
         serializedVersion: 2
         x: 96
@@ -784,7 +784,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_31
+      name: Four_Clubs
       rect:
         serializedVersion: 2
         x: 144
@@ -806,7 +806,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_32
+      name: Five_Clubs
       rect:
         serializedVersion: 2
         x: 192
@@ -828,7 +828,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_33
+      name: Six_Clubs
       rect:
         serializedVersion: 2
         x: 240
@@ -850,7 +850,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_34
+      name: Seven_Clubs
       rect:
         serializedVersion: 2
         x: 288
@@ -872,7 +872,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_35
+      name: Eight_Clubs
       rect:
         serializedVersion: 2
         x: 336
@@ -894,7 +894,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_36
+      name: Nine_Clubs
       rect:
         serializedVersion: 2
         x: 384
@@ -916,7 +916,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_37
+      name: Ten_Clubs
       rect:
         serializedVersion: 2
         x: 432
@@ -938,7 +938,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_38
+      name: Jack_Clubs
       rect:
         serializedVersion: 2
         x: 480
@@ -960,7 +960,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_39
+      name: Queen_Clubs
       rect:
         serializedVersion: 2
         x: 528
@@ -982,7 +982,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_40
+      name: King_Clubs
       rect:
         serializedVersion: 2
         x: 576
@@ -1004,7 +1004,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_41
+      name: Ace_Spades
       rect:
         serializedVersion: 2
         x: 0
@@ -1026,7 +1026,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_42
+      name: Two_Spades
       rect:
         serializedVersion: 2
         x: 48
@@ -1048,7 +1048,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_43
+      name: Three_Spades
       rect:
         serializedVersion: 2
         x: 96
@@ -1070,7 +1070,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_44
+      name: Four_Spades
       rect:
         serializedVersion: 2
         x: 144
@@ -1092,10 +1092,10 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_45
+      name: Five_Spades
       rect:
         serializedVersion: 2
-        x: 192
+        x: 193
         y: 129
         width: 48
         height: 64
@@ -1114,7 +1114,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_46
+      name: Six_Spades
       rect:
         serializedVersion: 2
         x: 240
@@ -1136,10 +1136,10 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_47
+      name: Seven_Spades
       rect:
         serializedVersion: 2
-        x: 288
+        x: 289
         y: 129
         width: 48
         height: 64
@@ -1158,7 +1158,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_48
+      name: Eight_Spades
       rect:
         serializedVersion: 2
         x: 336
@@ -1180,7 +1180,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_49
+      name: Nine_Spades
       rect:
         serializedVersion: 2
         x: 384
@@ -1202,7 +1202,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_50
+      name: Ten_Spades
       rect:
         serializedVersion: 2
         x: 432
@@ -1224,7 +1224,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_51
+      name: Jack_Spades
       rect:
         serializedVersion: 2
         x: 480
@@ -1246,7 +1246,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_52
+      name: Queen_Spades
       rect:
         serializedVersion: 2
         x: 528
@@ -1268,7 +1268,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_53
+      name: King_Spades
       rect:
         serializedVersion: 2
         x: 576
@@ -1290,7 +1290,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_54
+      name: Red_One_Back
       rect:
         serializedVersion: 2
         x: 0
@@ -1312,7 +1312,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_55
+      name: Red_Two_Back
       rect:
         serializedVersion: 2
         x: 48
@@ -1334,7 +1334,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_56
+      name: Green_One_Back
       rect:
         serializedVersion: 2
         x: 96
@@ -1356,7 +1356,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_57
+      name: Green_Two_Back
       rect:
         serializedVersion: 2
         x: 144
@@ -1378,7 +1378,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_58
+      name: Blue_One_Back
       rect:
         serializedVersion: 2
         x: 192
@@ -1400,7 +1400,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_59
+      name: Blue_Two_Back
       rect:
         serializedVersion: 2
         x: 240
@@ -1422,11 +1422,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_60
+      name: Purple_One_Back
       rect:
         serializedVersion: 2
         x: 288
-        y: 65
+        y: 66
         width: 48
         height: 64
       alignment: 0
@@ -1444,7 +1444,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cards_61
+      name: Purple_Two_Back
       rect:
         serializedVersion: 2
         x: 336
@@ -1481,68 +1481,68 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":48.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      cards_0: 7024648501981196136
-      cards_1: 771189296
-      cards_10: 1522540336
-      cards_11: -904493739
-      cards_12: 2019095922
-      cards_13: 1677971956
-      cards_14: -1931117956
-      cards_15: 1135578848
-      cards_16: 107618190
-      cards_17: -1846394227
-      cards_18: -1460752199
-      cards_19: -1444890895
-      cards_2: -1146603168
-      cards_20: -632535598
-      cards_21: 1460526741
-      cards_22: 596008552
-      cards_23: -2026270401
-      cards_24: -506965200
-      cards_25: 1667848558
-      cards_26: -264161140
-      cards_27: -1072443412
-      cards_28: -708192135
-      cards_29: 1384061546
-      cards_3: -1134932938
-      cards_30: 668342309
-      cards_31: -861461918
-      cards_32: 638109928
-      cards_33: 1283395473
-      cards_34: -654810945
-      cards_35: 64889930
-      cards_36: 1498449684
-      cards_37: 1249911421
-      cards_38: 1358336042
-      cards_39: 1582305896
-      cards_4: 1946093143
-      cards_40: 1110370369
-      cards_41: -1025007572
-      cards_42: -464832972
-      cards_43: -1527861941
-      cards_44: 1659467148
-      cards_45: 289954730
-      cards_46: 1712138410
-      cards_47: -1048542660
-      cards_48: 1592917333
-      cards_49: -229746276
-      cards_5: 631480037
-      cards_50: 484205175
-      cards_51: 1495990094
-      cards_52: 1444996739
-      cards_53: 812061572
-      cards_54: 2037244527
-      cards_55: -1624342611
-      cards_56: -1635747169
-      cards_57: 1443430049
-      cards_58: 193669309
-      cards_59: -1599080659
-      cards_6: 1442374333
-      cards_60: 1590515415
-      cards_61: -1329028123
-      cards_7: 1045034273
-      cards_8: -1681530339
-      cards_9: 1370330022
+      Ace_Clubs: -708192135
+      Ace_Diamonds: 1135578848
+      Ace_Hearts: 7024648501981196136
+      Ace_Spades: -1025007572
+      Blue_One_Back: 193669309
+      Blue_Two_Back: -1599080659
+      Eight_Clubs: 64889930
+      Eight_Diamonds: 596008552
+      Eight_Hearts: 1045034273
+      Eight_Spades: 1592917333
+      Five_Clubs: 638109928
+      Five_Diamonds: -1444890895
+      Five_Hearts: 1946093143
+      Five_Spades: 289954730
+      Four_Clubs: -861461918
+      Four_Diamonds: -1460752199
+      Four_Hearts: -1134932938
+      Four_Spades: 1659467148
+      Green_One_Back: -1635747169
+      Green_Two_Back: 1443430049
+      Jack_Clubs: 1358336042
+      Jack_Diamonds: 1667848558
+      Jack_Hearts: 1522540336
+      Jack_Spades: 1495990094
+      Joker_Black: -1931117956
+      Joker_Red: 1677971956
+      King_Clubs: 1110370369
+      King_Diamonds: -1072443412
+      King_Hearts: 2019095922
+      King_Spades: 812061572
+      Nine_Clubs: 1498449684
+      Nine_Diamonds: -2026270401
+      Nine_Hearts: -1681530339
+      Nine_Spades: -229746276
+      Purple_One_Back: 1590515415
+      Purple_Two_Back: -1329028123
+      Queen_Clubs: 1582305896
+      Queen_Diamonds: -264161140
+      Queen_Hearts: -904493739
+      Queen_Spades: 1444996739
+      Red_One_Back: 2037244527
+      Red_Two_Back: -1624342611
+      Seven_Clubs: -654810945
+      Seven_Diamonds: 1460526741
+      Seven_Hearts: 1442374333
+      Seven_Spades: -1048542660
+      Six_Clubs: 1283395473
+      Six_Diamonds: -632535598
+      Six_Hearts: 631480037
+      Six_Spades: 1712138410
+      Ten_Clubs: 1249911421
+      Ten_Diamonds: -506965200
+      Ten_Hearts: 1370330022
+      Ten_Spades: 484205175
+      Three_Clubs: 668342309
+      Three_Diamonds: -1846394227
+      Three_Hearts: -1146603168
+      Three_Spades: -1527861941
+      Two_Clubs: 1384061546
+      Two_Diamonds: 107618190
+      Two_Hearts: 771189296
+      Two_Spades: -464832972
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

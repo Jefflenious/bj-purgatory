@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c1afd2d5ee445f419eac638c5be58cd, type: 3}
+  m_Name: CardSprites
+  m_EditorClassIdentifier: Assembly-CSharp::CardSprites
+  cardSprites:
+  - {fileID: 7024648501981196136, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 771189296, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: -1146603168, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: -1134932938, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 1946093143, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 631480037, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 1442374333, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 1045034273, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: -1681530339, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 1370330022, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 1522540336, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: -904493739, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 2019095922, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 1135578848, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 107618190, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: -1846394227, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: -1460752199, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: -1444890895, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: -632535598, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 1460526741, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 596008552, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: -2026270401, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: -506965200, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 1667848558, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: -264161140, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: -1072443412, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: -708192135, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 1384061546, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 668342309, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: -861461918, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 638109928, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 1283395473, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: -654810945, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 64889930, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 1498449684, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 1249911421, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 1358336042, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 1582305896, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 1110370369, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: -1025007572, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: -464832972, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: -1527861941, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 1659467148, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 289954730, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 1712138410, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: -1048542660, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 1592917333, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: -229746276, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 484205175, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 1495990094, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 1444996739, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  - {fileID: 812061572, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
