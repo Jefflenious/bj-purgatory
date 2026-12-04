@@ -1,6 +1,64 @@
-using UnityEngine;
+using System.Collections.Generic;
+
+
 
 public class TableManager
 {
-    
+    public ChipType TableColor;
+    public Round GameInstance;
+    public List<Hand> Players;
+    public Hand Dealer;
+    public List<Chip> Pot;
+    public BlackjackRules rules;
+    public Hand SelectedPlayer;
+
+    public TableManager(ChipType color) // HOMELESS SHIT, MAKE CODES LATER
+    {
+        rules = new BlackjackRules();
+        TableColor = color;
+        Players = new List<Hand>();
+        Players.Add(new Hand());
+        Dealer = new Hand();
+        GameInstance = new Round(rules);
+        SelectedPlayer = Players[0];
+    }
+
+    public bool NewRound()
+    {
+        if(GameInstance.RoundState != GameStates.AwaitingBet)
+            return false;
+        GameInstance.StartNewRound(Players);
+        return true;
+    }
+
+    public bool PlayerHit()
+    {
+        GameInstance.Hit(SelectedPlayer);
+        return true;
+    }
+
+    public bool PlayerStand()
+    {
+        GameInstance.Stand(SelectedPlayer);
+        return true;
+    }
+
+    public HandStatus GetPlayerState()
+    {
+        return GameInstance.Players[0].Status;
+    }
+    public List<int> GetPlayerScores()
+    {
+        int dscore = GameInstance.Dealer.GetScore();
+        int pscore = GameInstance.Players[0].GetScore();
+        List<int> output = new List<int>();
+        output.Add(dscore);
+        output.Add(pscore);
+        return output;
+    }
+    public void ForcePlayerSwap()
+    {
+        
+    }
+
 }

@@ -38,8 +38,8 @@ public class CardViewManager : MonoBehaviour
     {
         ClearDisplayedHands();
 
-        ShowCard(round.Player.Cards[0], true);
-        ShowCard(round.Player.Cards[1], true);
+        ShowCard(round.Players[0].Cards[0], true);
+        ShowCard(round.Players[0].Cards[1], true);
 
         ShowCard(round.Dealer.Cards[0], false);
         ShowCardBack(false);

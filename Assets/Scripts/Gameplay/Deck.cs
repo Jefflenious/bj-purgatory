@@ -54,17 +54,14 @@ public class Deck
         }
     }
 
-    public Card DealCard()
+    public Card DealCard(bool hide = false)
     {
         if (Cards.Count == 0)
-        {
             return null;
-        }
-
+            
         Card card = Cards[0];
-
+        if (hide) {card.Hidden = true;}
         Cards.RemoveAt(0);
-
         return card;
     }
 }

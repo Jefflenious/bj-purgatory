@@ -1,52 +1,50 @@
 using Unity.VisualScripting;
+using System.Collections.Generic;
+
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
     public GameView view;
-    private Round round;
     private BankManager Banker;
+    public TableManager table;
     [SerializeField] private CardViewManager cardViewManager;
     void Start()
     {
+        table = new TableManager(ChipType.White);
         Banker = new BankManager();
         Banker.TransferChips(100000, ChipType.White);
-        StartRound();
     }
 
     private void StartRound()
     {
-        round = new Round();
-        round.Start(Banker.ReceieveChips(100, ChipType.White));
-        cardViewManager.ShowStartingHands(round);
+        table.NewRound();
+        // cardViewManager.ShowStartingHands(table.GameInstance);
         RefreshView();
     }
 
     public void Hit()
     {
-        round.Hit();
+        table.PlayerHit();
         RefreshView();
     }
 
     public void Stand()
     {
-        round.Stand();
-        cardViewManager.RevealDealerHoleCard(round.Dealer.Cards[1]);
+        table.PlayerStand();
         RefreshView();
     }
     public void Next()
     {
-        if(round.Outcome == RoundOutcome.InProgress)
-            return;
-        StartRound();
+        table.NewRound();
+        RefreshView();
     }
-
-    private void RefreshView()
+    public void RefreshView()
     {
-        int dealerScore = round.IsDealerHoleCardRevealed ? round.Dealer.GetScore() : round.Dealer.Cards[0].Value;
-        int playerScore = round.Player.GetScore();
+        HandStatus pstatus = table.GetPlayerState();
+        List<int> scores = table.GetPlayerScores();
 
-        view.ShowScores(playerScore, dealerScore, Banker.GetBalance(Banker.GetBank(ChipType.White)));
-        view.ShowOutcome(round.Outcome);
+        view.ShowScores(scores[1], scores[0], Banker.GetBalance(ChipType.White));
+        view.ShowOutcome(pstatus);
     }
 }

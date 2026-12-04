@@ -1,117 +1,144 @@
-public enum RoundOutcome
-{
-    InProgress,
-    PlayerBust,
-    DealerBust,
-    PlayerWin,
-    DealerWin,
-    Push
-}
+using System.Collections.Generic;
 
+public enum GameStates
+{AwaitingBet, Initializng, PlayersTurn, DealersTurn, Results}
 public class Round
 {
-    private Deck deck;
-
-    public Hand Player { get; private set; }
+    private Deck Shoe;
+    public List<Hand> Players { get; private set; }
     public Hand Dealer { get; private set; }
-    public bool IsPlayerTurn { get; private set; }
-    public bool IsDealerHoleCardRevealed { get; private set; }
-    public RoundOutcome Outcome { get; private set; }
+    public GameStates RoundState { get; private set; }
+    public BlackjackRules rules;
 
-    public void Start(int pot)
+    public Round(BlackjackRules r)
     {
-        IsPlayerTurn = true;
-        IsDealerHoleCardRevealed = false;
-        Outcome = RoundOutcome.InProgress;
-
-        deck = new Deck();
-        deck.Shuffle();
-
-        Player = new Hand();
+        rules = r;
+        Shoe = new Deck();
+        Players = new List<Hand>();
         Dealer = new Hand();
-
-        Player.Pot = pot;
-
-        Player.AddCard(deck.DealCard());
-        Player.AddCard(deck.DealCard());
-
-        Dealer.AddCard(deck.DealCard());
-        Dealer.AddCard(deck.DealCard());
+        RoundState = GameStates.AwaitingBet;
     }
-
-    public void Hit()
+    public void StartNewRound(List<Hand> pList)
     {
-        if (!IsPlayerTurn)
-        {
-            return;
-        }
-
-        Card card = deck.DealCard();
-
-        if (card == null)
-        {
-            return;
-        }
-
-        Player.AddCard(card);
-
-        if (Player.GetScore() > 21)
-        {
-            IsPlayerTurn = false;
-            Outcome = RoundOutcome.PlayerBust;
-        }
+        Players = pList;
+        RoundState = GameStates.Initializng;
+        Shoe = new Deck();
+        Shoe.Shuffle();
+        InitializeNewRound();
     }
-
-    public void Stand()
+    public void UpdateRules(BlackjackRules r) {rules = r;}
+    public bool Hit(Hand p)
     {
-        if (!IsPlayerTurn)
-        {
-            return;
-        }
-
-        IsPlayerTurn = false;
-
-        DealerTurn();
-        DetermineWinner();
+        if(RoundState != GameStates.PlayersTurn)
+            return false;
+        for(int i = 0; i < rules.PlayerDrawPerHit; i++)
+            {        
+            Card c = Shoe.DealCard();
+            if (c == null)
+                continue; 
+            p.AddCard(c);
+            }
+        RoundTick();
+        return true;   
     }
 
+    public bool Stand(Hand p)
+    {
+        if(RoundState != GameStates.PlayersTurn)
+            return false;
+        p.Status = HandStatus.Stand;
+        RoundTick();
+        return true;
+    }
+
+    private void DrawNewHand(Hand p, bool isDealer = false)
+    {
+        if(isDealer)
+            for(int i = 0; i < rules.DealerStartingCards; i++)
+                {bool h = rules.DealerStartingHiddenCards > i;
+                p.AddCard(Shoe.DealCard(h));}
+        else
+            for(int i = 0; i < rules.PlayerStartingCards; i++)
+                {bool h = rules.PlayerStartingHiddenCards > i;
+                p.AddCard(Shoe.DealCard(h));}         
+    }
+    private void InitializeNewRound()
+        {foreach(Hand p in Players)
+            {p.Clear(); p.Status = HandStatus.Active; DrawNewHand(p);}
+        Dealer.Clear();
+        Dealer.Status = HandStatus.Active;
+        DrawNewHand(Dealer, true);
+        if(!PreTurnCheck()) {PlayerTurn();} else {DealerTurn();}}
+
+    private void RoundTick()
+    {
+        foreach(Hand p in Players)
+        {
+            if(p.Status == HandStatus.Active && p.GetScore() > rules.BustNumber)
+                {p.Lose();}
+            else if(p.Status == HandStatus.Active && p.GetScore() == rules.BustNumber)
+                {p.Stand();}
+        }
+
+        for(int i = 0; i < Players.Count; i++)
+            if(Players[i].Status == HandStatus.Active) return;
+        else
+            DealerTurn();        
+    }
+    private bool PreTurnCheck()
+    {
+        if(rules.DealerBlackjackNoContest && rules.DealerBlackjackInstaShow && rules.BustNumber == Dealer.GetScore(true))
+            foreach(Hand p in Players)
+                {p.Lose(); return true;}
+        if(rules.DealerBlackjackInstaShow && rules.BustNumber == Dealer.GetScore(true))
+            foreach(Hand p in Players)
+                {p.Stand(); return true;}
+        if(rules.PlayerBlackjackTriggerWin && !rules.PlayerBlackjackNoContest)
+        {
+            foreach(Hand p in Players)
+            {if(p.GetScore(true) == rules.BustNumber && p.Cards.Count == 2) p.Win();}
+            return false;
+        }
+        return false;
+    }
+    private void PlayerTurn()
+    {
+        RoundState = GameStates.PlayersTurn;
+    }
+    
     private void DealerTurn()
     {
-        IsDealerHoleCardRevealed = true;
-
-        while (Dealer.GetScore() < 17)
-        {
-            Card card = deck.DealCard();
-
-            if (card == null)
-            {
-                break;
-            }
-
-            Dealer.AddCard(card);
-        }
+        RoundState = GameStates.DealersTurn;
+        foreach(Hand p in Players)
+            p.RevealHand();
+        Dealer.RevealHand();
+        while (Dealer.GetScore() < rules.DealerStandsOn)
+            {Card card = Shoe.DealCard();
+            if (card == null) break;
+            Dealer.AddCard(card);}
+        if(Dealer.GetScore(true) > rules.BustNumber)
+            Dealer.Lose();
+        JudgeFinalResults();
     }
-
-    private void DetermineWinner()
+    private void JudgeFinalResults()
     {
-        int playerScore = Player.GetScore();
-        int dealerScore = Dealer.GetScore();
+        int dscore = Dealer.GetScore(true);
+        foreach(Hand p in Players)
+        {
+            if(p.Status != HandStatus.Stand) continue;
+            int pscore = p.GetScore(true);
+            if(Dealer.Status == HandStatus.Lose)
+                p.Win();
+            else if(dscore < pscore)
+                p.Win();
+            else if(dscore == pscore)
+                p.Draw();
+            else if(dscore > pscore)
+                p.Lose();
+            else
+                p.Lose();
+        }
 
-        if (dealerScore > 21)
-        {
-            Outcome = RoundOutcome.DealerBust;
-        }
-        else if (playerScore > dealerScore)
-        {
-            Outcome = RoundOutcome.PlayerWin;
-        }
-        else if (dealerScore > playerScore)
-        {
-            Outcome = RoundOutcome.DealerWin;
-        }
-        else
-        {
-            Outcome = RoundOutcome.Push;
-        }
+        RoundState = GameStates.AwaitingBet;
     }
 }

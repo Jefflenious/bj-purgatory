@@ -29,6 +29,7 @@ public class Card
     public CardSuit Suit { get; }
     public CardRank Rank { get; }
     public int Value { get; }
+    public bool Hidden;
 
     public Card(CardSuit suit, CardRank rank, int value)
     {

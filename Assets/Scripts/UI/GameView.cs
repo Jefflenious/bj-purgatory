@@ -15,31 +15,15 @@ public class GameView : MonoBehaviour
         balanceText.text     = "White Chips: "  + balance;
     }
 
-    public void ShowOutcome(RoundOutcome outcome)
+    public void ShowOutcome(HandStatus p)
     {
-        if (outcome == RoundOutcome.PlayerBust)
-        {
-            resultText.text = "Player busts! Dealer wins!";
-        }
-        else if (outcome == RoundOutcome.DealerBust)
-        {
-            resultText.text = "Dealer busts! Player wins!";
-        }
-        else if (outcome == RoundOutcome.PlayerWin)
-        {
-            resultText.text = "Player wins!";
-        }
-        else if (outcome == RoundOutcome.DealerWin)
-        {
-            resultText.text = "Dealer wins!";
-        }
-        else if (outcome == RoundOutcome.Push)
-        {
-            resultText.text = "It's a tie!";
-        }
+        if(p == HandStatus.Win)
+            resultText.text = "Win!";
+        else if(p == HandStatus.Lose)
+            resultText.text = "Bust!";
+        else if(p == HandStatus.Draw)
+            resultText.text = "Push!";
         else
-        {
-            resultText.text = "";
-        }
-    }
+            resultText.text = "Game in Progress";
+    } 
 }

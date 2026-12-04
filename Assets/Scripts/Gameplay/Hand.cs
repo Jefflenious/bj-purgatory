@@ -1,16 +1,20 @@
 using System.Collections.Generic;
 
-public enum HandState
+public enum HardState
 {
     Hard,
     Soft
 }
 
+public enum HandStatus
+{Active, Stand, Lose, Draw, Win}
+
 public class Hand
 {
     public List<Card> Cards { get; private set; }
-    public HandState State { get; private set; }
-    public int Pot;
+    public HardState State { get; private set; }
+    public List<Chip> Pot;
+    public HandStatus Status;
 
     public Hand()
     {
@@ -18,22 +22,31 @@ public class Hand
     }
 
     public void AddCard(Card card)
-    {
-        Cards.Add(card);
-    }
+        {Cards.Add(card);}
+    public void RevealCard(Card c)
+        {c.Hidden = false;}
+
+    public void RevealHand()
+        {foreach(Card c in Cards)
+            RevealCard(c);}
 
     public void Clear()
-    {
-        Cards.Clear();
-    }
+        {Cards.Clear();}
 
-    public int GetScore()
+    public void Win() {Status = HandStatus.Win;}
+    public void Lose() {Status = HandStatus.Lose;}
+    public void Draw() {Status = HandStatus.Draw;}
+    public void Stand() {Status = HandStatus.Stand;}
+
+    public int GetScore(bool hiddenValue = false)
     {
         int score = 0;
         int aceCount = 0;
 
         foreach (Card card in Cards)
         {
+            if(card.Hidden && !hiddenValue)
+                continue;
             score += card.Value;
 
             if (card.Rank == CardRank.Ace)
@@ -49,7 +62,7 @@ public class Hand
             aceCount--;
         }
 
-         State = aceCount > 0 ? HandState.Soft : HandState.Hard;
+         State = aceCount > 0 ? HardState.Soft : HardState.Hard;
 
         return score;
     }
