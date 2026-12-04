@@ -66,7 +66,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 7024648501981196136, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -89,3 +89,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardView
   cardImage: {fileID: 716541119709480928}
+  cardSprites: {fileID: 11400000, guid: ed44848068f582942bbc450e15692acb, type: 2}

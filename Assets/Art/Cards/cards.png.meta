@@ -718,11 +718,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Ace_Clubs
+      name: Ace_Spades
       rect:
         serializedVersion: 2
-        x: 0
-        y: 193
+        x: 1
+        y: 195
         width: 48
         height: 64
       alignment: 0
@@ -740,11 +740,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Two_Clubs
+      name: Two_Spades
       rect:
         serializedVersion: 2
-        x: 48
-        y: 193
+        x: 47
+        y: 194
         width: 48
         height: 64
       alignment: 0
@@ -762,7 +762,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Three_Clubs
+      name: Three_Spades
       rect:
         serializedVersion: 2
         x: 96
@@ -784,11 +784,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Four_Clubs
+      name: Four_Spades
       rect:
         serializedVersion: 2
         x: 144
-        y: 193
+        y: 194
         width: 48
         height: 64
       alignment: 0
@@ -806,11 +806,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Five_Clubs
+      name: Five_Spades
       rect:
         serializedVersion: 2
         x: 192
-        y: 193
+        y: 194
         width: 48
         height: 64
       alignment: 0
@@ -828,7 +828,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Six_Clubs
+      name: Six_Spades
       rect:
         serializedVersion: 2
         x: 240
@@ -850,7 +850,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Seven_Clubs
+      name: Seven_Spades
       rect:
         serializedVersion: 2
         x: 288
@@ -872,10 +872,10 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Eight_Clubs
+      name: Eight_Spades
       rect:
         serializedVersion: 2
-        x: 336
+        x: 337
         y: 193
         width: 48
         height: 64
@@ -894,7 +894,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Nine_Clubs
+      name: Nine_Spades
       rect:
         serializedVersion: 2
         x: 384
@@ -916,7 +916,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Ten_Clubs
+      name: Ten_Spades
       rect:
         serializedVersion: 2
         x: 432
@@ -938,15 +938,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jack_Clubs
+      name: Jack_Spades
       rect:
         serializedVersion: 2
         x: 480
         y: 193
         width: 48
         height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49138355}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -960,10 +960,10 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Queen_Clubs
+      name: Queen_Spades
       rect:
         serializedVersion: 2
-        x: 528
+        x: 529
         y: 193
         width: 48
         height: 64
@@ -982,10 +982,10 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: King_Clubs
+      name: King_Spades
       rect:
         serializedVersion: 2
-        x: 576
+        x: 578
         y: 193
         width: 48
         height: 64
@@ -1004,7 +1004,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Ace_Spades
+      name: Ace_Clubs
       rect:
         serializedVersion: 2
         x: 0
@@ -1026,7 +1026,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Two_Spades
+      name: Two_Clubs
       rect:
         serializedVersion: 2
         x: 48
@@ -1048,7 +1048,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Three_Spades
+      name: Three_Clubs
       rect:
         serializedVersion: 2
         x: 96
@@ -1070,7 +1070,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Four_Spades
+      name: Four_Clubs
       rect:
         serializedVersion: 2
         x: 144
@@ -1092,7 +1092,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Five_Spades
+      name: Five_Clubs
       rect:
         serializedVersion: 2
         x: 193
@@ -1114,11 +1114,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Six_Spades
+      name: Six_Clubs
       rect:
         serializedVersion: 2
-        x: 240
-        y: 129
+        x: 242
+        y: 130
         width: 48
         height: 64
       alignment: 0
@@ -1136,10 +1136,10 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Seven_Spades
+      name: Seven_Clubs
       rect:
         serializedVersion: 2
-        x: 289
+        x: 290
         y: 129
         width: 48
         height: 64
@@ -1158,7 +1158,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Eight_Spades
+      name: Eight_Clubs
       rect:
         serializedVersion: 2
         x: 336
@@ -1180,11 +1180,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Nine_Spades
+      name: Nine_Clubs
       rect:
         serializedVersion: 2
         x: 384
-        y: 129
+        y: 130
         width: 48
         height: 64
       alignment: 0
@@ -1202,15 +1202,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Ten_Spades
+      name: Ten_Clubs
       rect:
         serializedVersion: 2
         x: 432
         y: 129
         width: 48
         height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      alignment: 9
+      pivot: {x: 0.50000066, y: 0.50861716}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1224,7 +1224,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jack_Spades
+      name: Jack_Clubs
       rect:
         serializedVersion: 2
         x: 480
@@ -1246,7 +1246,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Queen_Spades
+      name: Queen_Clubs
       rect:
         serializedVersion: 2
         x: 528
@@ -1268,10 +1268,10 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: King_Spades
+      name: King_Clubs
       rect:
         serializedVersion: 2
-        x: 576
+        x: 577
         y: 129
         width: 48
         height: 64
@@ -1481,68 +1481,69 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":48.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Ace_Clubs: -708192135
+      1: -1025007572
+      Ace_Clubs: -1025007572
       Ace_Diamonds: 1135578848
       Ace_Hearts: 7024648501981196136
-      Ace_Spades: -1025007572
+      Ace_Spades: -708192135
       Blue_One_Back: 193669309
       Blue_Two_Back: -1599080659
-      Eight_Clubs: 64889930
+      Eight_Clubs: 1592917333
       Eight_Diamonds: 596008552
       Eight_Hearts: 1045034273
-      Eight_Spades: 1592917333
-      Five_Clubs: 638109928
+      Eight_Spades: 64889930
+      Five_Clubs: 289954730
       Five_Diamonds: -1444890895
       Five_Hearts: 1946093143
-      Five_Spades: 289954730
-      Four_Clubs: -861461918
+      Five_Spades: 638109928
+      Four_Clubs: 1659467148
       Four_Diamonds: -1460752199
       Four_Hearts: -1134932938
-      Four_Spades: 1659467148
+      Four_Spades: -861461918
       Green_One_Back: -1635747169
       Green_Two_Back: 1443430049
-      Jack_Clubs: 1358336042
+      Jack_Clubs: 1495990094
       Jack_Diamonds: 1667848558
       Jack_Hearts: 1522540336
-      Jack_Spades: 1495990094
+      Jack_Spades: 1358336042
       Joker_Black: -1931117956
       Joker_Red: 1677971956
-      King_Clubs: 1110370369
+      King_Clubs: 812061572
       King_Diamonds: -1072443412
       King_Hearts: 2019095922
-      King_Spades: 812061572
-      Nine_Clubs: 1498449684
+      King_Spades: 1110370369
+      Nine_Clubs: -229746276
       Nine_Diamonds: -2026270401
       Nine_Hearts: -1681530339
-      Nine_Spades: -229746276
+      Nine_Spades: 1498449684
       Purple_One_Back: 1590515415
       Purple_Two_Back: -1329028123
-      Queen_Clubs: 1582305896
+      Queen_Clubs: 1444996739
       Queen_Diamonds: -264161140
       Queen_Hearts: -904493739
-      Queen_Spades: 1444996739
+      Queen_Spades: 1582305896
       Red_One_Back: 2037244527
       Red_Two_Back: -1624342611
-      Seven_Clubs: -654810945
+      Seven_Clubs: -1048542660
       Seven_Diamonds: 1460526741
       Seven_Hearts: 1442374333
-      Seven_Spades: -1048542660
-      Six_Clubs: 1283395473
+      Seven_Spades: -654810945
+      Six_Clubs: 1712138410
       Six_Diamonds: -632535598
       Six_Hearts: 631480037
-      Six_Spades: 1712138410
-      Ten_Clubs: 1249911421
+      Six_Spades: 1283395473
+      Ten_Clubs: 484205175
       Ten_Diamonds: -506965200
       Ten_Hearts: 1370330022
-      Ten_Spades: 484205175
-      Three_Clubs: 668342309
+      Ten_Spades: 1249911421
+      Three_Clubs: -1527861941
       Three_Diamonds: -1846394227
       Three_Hearts: -1146603168
-      Three_Spades: -1527861941
-      Two_Clubs: 1384061546
+      Three_Spades: 668342309
+      Two_Clubs: -464832972
       Two_Diamonds: 107618190
       Two_Hearts: 771189296
-      Two_Spades: -464832972
+      Two_Spades: 1384061546
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

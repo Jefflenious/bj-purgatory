@@ -6,6 +6,7 @@ public class GameManager : MonoBehaviour
     public GameView view;
     private Round round;
     private BankManager Banker;
+    [SerializeField] private CardViewManager cardViewManager;
     void Start()
     {
         Banker = new BankManager();
@@ -17,6 +18,7 @@ public class GameManager : MonoBehaviour
     {
         round = new Round();
         round.Start(Banker.ReceieveChips(100, ChipType.White));
+        cardViewManager.ShowStartingHands(round);
         RefreshView();
     }
 
@@ -29,6 +31,7 @@ public class GameManager : MonoBehaviour
     public void Stand()
     {
         round.Stand();
+        cardViewManager.RevealDealerHoleCard(round.Dealer.Cards[1]);
         RefreshView();
     }
     public void Next()
