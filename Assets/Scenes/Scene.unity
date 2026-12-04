@@ -436,6 +436,7 @@ MonoBehaviour:
   cardPrefab: {fileID: 41378625666992277, guid: 6399c3771fe06e040ad2ac3a3079c3a4, type: 3}
   playerHandContainer: {fileID: 1473388831}
   dealerHandContainer: {fileID: 1622292511}
+  cardBackSprite: {fileID: 193669309, guid: 5493dc58e4c725c4281622ec5a0adf9b, type: 3}
 --- !u!1 &369529450
 GameObject:
   m_ObjectHideFlags: 0
