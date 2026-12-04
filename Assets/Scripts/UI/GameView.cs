@@ -6,11 +6,13 @@ public class GameView : MonoBehaviour
     public TMP_Text playerScoreText;
     public TMP_Text dealerScoreText;
     public TMP_Text resultText;
+    public TMP_Text balanceText;
 
-    public void ShowScores(int playerScore, int dealerScore)
+    public void ShowScores(int playerScore, int dealerScore, int balance)
     {
         playerScoreText.text = "Player Score: " + playerScore;
         dealerScoreText.text = "Dealer Score: " + dealerScore;
+        balanceText.text     = "White Chips: "  + balance;
     }
 
     public void ShowOutcome(RoundOutcome outcome)

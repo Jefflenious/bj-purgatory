@@ -18,7 +18,7 @@ public class Round
     public bool IsDealerHoleCardRevealed { get; private set; }
     public RoundOutcome Outcome { get; private set; }
 
-    public void Start()
+    public void Start(int pot)
     {
         IsPlayerTurn = true;
         IsDealerHoleCardRevealed = false;
@@ -29,6 +29,8 @@ public class Round
 
         Player = new Hand();
         Dealer = new Hand();
+
+        Player.Pot = pot;
 
         Player.AddCard(deck.DealCard());
         Player.AddCard(deck.DealCard());

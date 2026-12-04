@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 
 public enum HandState
@@ -11,6 +10,7 @@ public class Hand
 {
     public List<Card> Cards { get; private set; }
     public HandState State { get; private set; }
+    public int Pot;
 
     public Hand()
     {
