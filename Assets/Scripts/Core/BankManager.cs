@@ -6,10 +6,9 @@ public class BankManager
     public List<ChipBank> Banks  {get; private set;}
     public BankManager()
     {
-        // Initiate all banks
         Banks = new List<ChipBank>();
         foreach (ChipType type in System.Enum.GetValues(typeof(ChipType)))
-        {ChipBank b = new ChipBank(0, type); Banks.Add(b);}
+        {Banks.Add(new ChipBank(new Chip(type)));}
     }
     public ChipBank GetBank(ChipType t)
     {
@@ -22,24 +21,35 @@ public class BankManager
     }
 
     // Bank Controls
-    public int TransferChips(int count, ChipType type)
+    public List<Chip> TransferChips(int count, ChipType type)
     {
         ChipBank b = GetBank(type);
-        if (GetBalance(b) > count)
-            return 0;
-        b.getChips(count);
+        if (GetBalance(b) < count)
+            return null;
+        List<Chip> c = b.sendChips(count);
         BalanceTick();
-        return count;
+        return c;
     }
-    public int ReceieveChips(int count, ChipType type)
+    public void ReceieveChips(List<Chip> chips)
     {
-        ChipBank b = GetBank(type);
-        b.sendChips(count);
+        // Sort them first
+        Dictionary<ChipType, List<Chip>> piles = new Dictionary<ChipType, List<Chip>>();
+        foreach(Chip c in chips)
+        {
+            if (!piles.ContainsKey(c.Type))
+                piles[c.Type] = new List<Chip>();
+            piles[c.Type].Add(c);
+        }
+
+        // Then we send
+        foreach(var pile in piles)
+            GetBank(pile.Key).getChips(pile.Value);
+
         BalanceTick();
-        return count;
     }
-    public int GetBalance(ChipBank b)
-    {return b.ChipCount;}
+    public int GetBalance(ChipBank b) {return b.Chips.Count;              }
+    public int GetBalance(ChipType t) {return GetBank(t).Chips.Count;     }
+    public int GetBalance(Chip     c) {return GetBank(c.Type).Chips.Count;}
     public void BalanceTick()
     {
         foreach (ChipBank b in Banks)

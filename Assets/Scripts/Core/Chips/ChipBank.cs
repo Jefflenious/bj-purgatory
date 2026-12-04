@@ -1,13 +1,21 @@
+using System.Collections.Generic;
 
 public class ChipBank
 {
-    public int ChipCount;
+    public List<Chip> Chips;
     public ChipType BankType;
 
-    public ChipBank(int count, ChipType color)
-        {ChipCount = count; BankType = color;}
-    public void getChips(int chips)
-        {ChipCount += chips;}
-    public void sendChips(int chips)
-        {ChipCount -= chips;}
+    public ChipBank(Chip chip)
+        {Chips = new List<Chip>(); BankType = chip.Type;}
+    public bool getChips(List<Chip> incomingchips)
+        {
+            foreach (Chip c in incomingchips)
+                if (c.Type != BankType) return false;
+            Chips.AddRange(incomingchips);
+            return true;
+        }
+    public List<Chip> sendChips(int outgoingchips)
+        {List<Chip> c = Chips.GetRange(Chips.Count - outgoingchips, outgoingchips);
+        Chips.RemoveRange(Chips.Count - outgoingchips, outgoingchips);
+        return c;}
 }
