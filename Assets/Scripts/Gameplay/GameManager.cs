@@ -16,7 +16,6 @@ public class GameManager : MonoBehaviour
     private void StartRound()
     {
         round = new Round();
-        round.Start(Banker.ReceieveChips(100, ChipType.White));
         RefreshView();
     }
 
