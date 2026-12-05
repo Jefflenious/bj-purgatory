@@ -4,27 +4,34 @@ using System;
 public class Deck
 {
     public List<Card> Cards { get; private set; }
-
+    public int CutCard;
+    public bool DeckExpired;
     public Deck()
     {
         Cards = new List<Card>();
-
-        CreateDeck();
+        DeckExpired = true;
     }
 
-    private void CreateDeck()
+    public void CreateNewDeck(int deckSize = 4)
     {
-        foreach (CardSuit suit in System.Enum.GetValues(typeof(CardSuit)))
-        {
-            foreach (CardRank rank in System.Enum.GetValues(typeof(CardRank)))
+        for(int i = 0 ; i < deckSize; i++)
+            foreach (CardSuit suit in System.Enum.GetValues(typeof(CardSuit)))
             {
-                int value = GetCardValue(rank);
+                foreach (CardRank rank in System.Enum.GetValues(typeof(CardRank)))
+                {
+                    int value = GetCardValue(rank);
 
-                Card card = new Card(suit, rank, value);
+                    Card card = new Card(suit, rank, value);
 
-                Cards.Add(card);
+                    Cards.Add(card);
+                }
             }
-        }
+        AssignCutCard();
+    }
+
+    private void AssignCutCard()
+    {
+        CutCard = (int)(Cards.Count / 0.25);
     }
 
     private int GetCardValue(CardRank rank)
@@ -36,6 +43,9 @@ public class Deck
             rank == CardRank.Queen ||
             rank == CardRank.King)
             return 10;
+
+        if (Cards.Count < CutCard)
+            DeckExpired = true;
 
         return (int)rank + 1;
     }

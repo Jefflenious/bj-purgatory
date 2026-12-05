@@ -49,4 +49,8 @@ public class BlackjackRules
     public bool DealerStandsOnSoft = false;
     public bool DealerIgnoresStandLimit = false;
     public bool DealerStandsOnWin = false;
+    
+    // Speed Rules
+    public float DrawDelay = 0.4f;
+    public float ActionDelay = 0.2f;
 }

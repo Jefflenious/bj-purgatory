@@ -23,7 +23,10 @@ public class Hand
     }
 
     public void AddCard(Card card)
-        {Cards.Add(card);}
+    {
+        if (card == null) return;
+        Cards.Add(card);
+    }
     public void RevealCard(Card c)
         {c.Hidden = false;}
 
@@ -41,6 +44,8 @@ public class Hand
 
     public int GetScore(bool hiddenValue = false)
     {
+        if (Cards == null || Cards.Count == 0 ) return 0;
+        
         int score = 0;
         int aceCount = 0;
 

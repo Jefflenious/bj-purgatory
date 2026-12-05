@@ -23,6 +23,11 @@ public class TableManager
         SelectedPlayer = Players[0];
     }
 
+    public void Tick(float _deltaTime)
+    {
+        
+    }
+
     public bool NewRound(List<Chip> chips)
     {
         if(GameInstance.RoundState != GameStates.AwaitingBet)

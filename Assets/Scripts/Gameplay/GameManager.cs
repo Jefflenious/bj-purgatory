@@ -1,53 +1,51 @@
 using Unity.VisualScripting;
 using System.Collections.Generic;
-
+using NUnit.Framework;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
     public GameView view;
-    private BankManager Banker;
-    private TableManager table;
+    private BankManager _banker;
+    private TableManager _table;
     [SerializeField] private CardViewManager cardViewManager;
     void Start()
     {
-        table = new TableManager(ChipType.White);
-        Banker = new BankManager();
+        _table = new TableManager(ChipType.White);
+        _banker = new BankManager();
+        _banker.CreateTokens(100, ChipType.White);
     }
 
-    private void StartRound()
+    void Update()
     {
-        table.NewRound(Banker.TransferChips(100, ChipType.White));
-        // cardViewManager.ShowStartingHands(table.GameInstance);
-        RefreshView();
+        _table.Tick(Time.deltaTime);
     }
 
     public void Hit()
     {
-        table.PlayerHit();
+        _table.PlayerHit();
         RefreshView();
     }
 
     public void Stand()
     {
-        table.PlayerStand();
+        _table.PlayerStand();
         RefreshView();
     }
+
     public void Next()
     {
-        Chip c = new Chip(ChipType.White);
-        List<Chip> cl = new List<Chip>();
-        cl.Add(c);
-        table.NewRound(cl);
+        List<Chip> bet = new List<Chip>();
+        bet = _banker.TransferChips(1,  ChipType.White);
+        _table.NewRound(bet);
         RefreshView();
     }
     public void RefreshView()
     {
-        Banker.ReceieveChips(table.GameInstance.CollectPot());
-        HandStatus pstatus = table.GetPlayerState();
-        List<int> scores = table.GetPlayerScores();
+        HandStatus pstatus = _table.GetPlayerState();
+        List<int> scores = _table.GetPlayerScores();
 
-        view.ShowScores(scores[1], scores[0], Banker.GetBalance(ChipType.White));
+        view.ShowScores(scores[1], scores[0], _banker.GetBalance(ChipType.White));
         view.ShowOutcome(pstatus);
     }
 }

@@ -55,4 +55,15 @@ public class BankManager
         foreach (ChipBank b in Banks)
             return;
     }
+
+    public void CreateTokens(int amount, ChipType type)
+    {
+        List<Chip> chips = new List<Chip>();
+        Chip chip = new Chip(type);
+        for (int i = 0; i < amount; i++)
+        {
+            chips.Add(chip);
+        }
+        ReceieveChips(chips);
+    }
 }
