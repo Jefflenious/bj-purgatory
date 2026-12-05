@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEngine;
 
 public enum GameStates
 {AwaitingBet, Initializng, PlayersTurn, DealersTurn, Results}
@@ -67,7 +68,6 @@ public class Round
         Dealer.Status = HandStatus.Active;
         DrawNewHand(Dealer, true);
         if(!PreTurnCheck()) {PlayerTurn();} else {DealerTurn();}}
-
     private void RoundTick()
     {
         foreach(Hand p in Players)
@@ -109,7 +109,6 @@ public class Round
             }
         JudgeFinalResults();
     }
-    
     private void DealerTurn()
     {
         RoundState = GameStates.DealersTurn;
@@ -145,4 +144,76 @@ public class Round
 
         RoundState = GameStates.AwaitingBet;
     }
+
+    // Chip Process
+    public List<Chip> CollectPot()
+    {
+        return ProcessPot(); // WHY THE FUCK DOES THIS EVEN EXIST? CAUSE FUCK YOU THAT'S WHY
+    }
+    private List<Chip> ProcessPot()
+    {
+        List<Hand> toCollect = new List<Hand>();
+        toCollect = CheckCollectables();
+        List<Chip> collected = new List<Chip>();
+
+        float winMultiplier = rules.NormalWinPayout;
+        float drawMultiplier = rules.PushPayout;
+        float loseMultiplier = rules.LossPayout;
+        float bjMultiplier = rules.BlackjackWinPayout;
+
+        foreach(Hand player in toCollect)
+        {
+            if(player.Status == HandStatus.Win)
+            {
+                if(player.Cards.Count == 2)
+                {
+                    collected.AddRange(PotMultiplier(player.Pot, bjMultiplier));
+                    player.Pot.Clear();
+                }
+                else
+                {
+                    collected.AddRange(PotMultiplier(player.Pot, winMultiplier));
+                    player.Pot.Clear();
+                }
+            }
+            if(player.Status == HandStatus.Draw)
+            {
+                collected.AddRange(PotMultiplier(player.Pot, drawMultiplier));
+                player.Pot.Clear();
+            }
+            if(player.Status == HandStatus.Lose)
+            {
+                collected.AddRange(PotMultiplier(player.Pot, loseMultiplier));
+                player.Pot.Clear();
+            }
+        }
+
+        return collected;
+    }
+    private List<Hand> CheckCollectables()
+    {
+        List<Hand> collectables = new List<Hand>();
+        foreach(Hand player in Players)
+        {
+            if(player.Status == HandStatus.Lose 
+            || player.Status == HandStatus.Win 
+            || player.Status == HandStatus.Draw)
+            {
+                collectables.Add(player);
+            }
+        }
+        return collectables;
+    }
+    private List<Chip> PotMultiplier(List<Chip> chips, float multiplier)
+    {
+        List<Chip> result = new List<Chip>();
+        foreach (Chip chip in chips)
+        {
+            int copies = Mathf.RoundToInt(multiplier);
+            for (int i = 0; i < copies; i++)
+                result.Add(new Chip(chip.Type));
+        }
+        return result;
+    }
+
 }

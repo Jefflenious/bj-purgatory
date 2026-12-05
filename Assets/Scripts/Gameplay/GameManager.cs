@@ -8,21 +8,16 @@ public class GameManager : MonoBehaviour
     public GameView view;
     private BankManager Banker;
     private TableManager table;
-    private List<Chip> testChips;
     [SerializeField] private CardViewManager cardViewManager;
     void Start()
     {
-        testChips = new List<Chip>();
-        for(int i = 0; i < 10000; i++)
-        {testChips.Add(new Chip(ChipType.White));}
         table = new TableManager(ChipType.White);
         Banker = new BankManager();
-        Banker.ReceieveChips(testChips);
     }
 
     private void StartRound()
     {
-        table.NewRound();
+        table.NewRound(Banker.TransferChips(100, ChipType.White));
         // cardViewManager.ShowStartingHands(table.GameInstance);
         RefreshView();
     }
@@ -40,11 +35,15 @@ public class GameManager : MonoBehaviour
     }
     public void Next()
     {
-        table.NewRound();
+        Chip c = new Chip(ChipType.White);
+        List<Chip> cl = new List<Chip>();
+        cl.Add(c);
+        table.NewRound(cl);
         RefreshView();
     }
     public void RefreshView()
     {
+        Banker.ReceieveChips(table.GameInstance.CollectPot());
         HandStatus pstatus = table.GetPlayerState();
         List<int> scores = table.GetPlayerScores();
 

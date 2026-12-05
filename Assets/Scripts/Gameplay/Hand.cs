@@ -15,6 +15,7 @@ public class Hand
     public HardState State { get; private set; }
     public List<Chip> Pot;
     public HandStatus Status;
+    public int WinStreak;
 
     public Hand()
     {
@@ -33,9 +34,9 @@ public class Hand
     public void Clear()
         {Cards.Clear();}
 
-    public void Win() {Status = HandStatus.Win;}
-    public void Lose() {Status = HandStatus.Lose;}
-    public void Draw() {Status = HandStatus.Draw;}
+    public void Win() {Status = HandStatus.Win; WinStreak++;}
+    public void Lose() {Status = HandStatus.Lose; WinStreak = 0;}
+    public void Draw() {Status = HandStatus.Draw; WinStreak = 0;}
     public void Stand() {Status = HandStatus.Stand;}
 
     public int GetScore(bool hiddenValue = false)

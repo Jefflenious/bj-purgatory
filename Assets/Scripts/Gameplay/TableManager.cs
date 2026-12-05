@@ -23,10 +23,11 @@ public class TableManager
         SelectedPlayer = Players[0];
     }
 
-    public bool NewRound()
+    public bool NewRound(List<Chip> chips)
     {
         if(GameInstance.RoundState != GameStates.AwaitingBet)
             return false;
+        SelectedPlayer.Pot = chips; // TEMPORARY CHIP TESTER
         GameInstance.StartNewRound(Players);
         return true;
     }
@@ -56,6 +57,8 @@ public class TableManager
         output.Add(pscore);
         return output;
     }
+    
+
     public void ForcePlayerSwap()
     {
         
