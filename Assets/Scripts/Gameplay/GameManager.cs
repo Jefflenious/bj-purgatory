@@ -7,45 +7,46 @@ public class GameManager : MonoBehaviour
 {
     public GameView view;
     private BankManager _banker;
-    private TableManager _table;
+    private List<TableManager> _tables;
+    private TableManager _selectedtable;
+    [SerializeField] private UIMaster _ui;
     [SerializeField] private CardViewManager cardViewManager;
     void Start()
     {
-        _table = new TableManager(ChipType.White);
+        _tables = new List<TableManager>();
+        TableManager whitetable = new TableManager(ChipType.White);
+        _tables.Add(whitetable);
+        _selectedtable = _tables[0];
         _banker = new BankManager();
         _banker.CreateTokens(100, ChipType.White);
+        _ui.InitiateUI(_banker, _selectedtable);
     }
 
     void Update()
     {
-        _table.Tick(Time.deltaTime);
+        foreach (TableManager t in _tables) t.Tick(Time.deltaTime);
     }
 
     public void Hit()
     {
-        _table.PlayerHit();
-        RefreshView();
+        _selectedtable.PlayerHit();
     }
 
     public void Stand()
     {
-        _table.PlayerStand();
-        RefreshView();
+        _selectedtable.PlayerStand();
     }
 
     public void Next()
     {
         List<Chip> bet = new List<Chip>();
         bet = _banker.TransferChips(1,  ChipType.White);
-        _table.NewRound(bet);
-        RefreshView();
+        _selectedtable.NewRound(bet);
     }
-    public void RefreshView()
-    {
-        HandStatus pstatus = _table.GetPlayerState();
-        List<int> scores = _table.GetPlayerScores();
 
-        view.ShowScores(scores[1], scores[0], _banker.GetBalance(ChipType.White));
-        view.ShowOutcome(pstatus);
+
+    public void PullTableUpdates()
+    {
+        
     }
 }

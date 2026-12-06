@@ -3,6 +3,7 @@ using System;
 
 public class BankManager
 {
+    public event System.Action BalanceChanged;
     public List<ChipBank> Banks  {get; private set;}
     public BankManager()
     {
@@ -52,8 +53,7 @@ public class BankManager
     public int GetBalance(Chip     c) {return GetBank(c.Type).Chips.Count;}
     public void BalanceTick()
     {
-        foreach (ChipBank b in Banks)
-            return;
+        BalanceChanged?.Invoke();
     }
 
     public void CreateTokens(int amount, ChipType type)

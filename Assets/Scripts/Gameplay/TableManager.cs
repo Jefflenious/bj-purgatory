@@ -4,6 +4,8 @@ using System.Collections.Generic;
 
 public class TableManager
 {
+    public event System.Action TableUpdate;
+    
     public ChipType TableColor;
     public Round GameInstance;
     public List<Hand> Players;
@@ -19,7 +21,7 @@ public class TableManager
         Players = new List<Hand>();
         Players.Add(new Hand());
         Dealer = new Hand();
-        GameInstance = new Round(rules);
+        GameInstance = new Round(rules, Players, Dealer);
         SelectedPlayer = Players[0];
     }
 
@@ -30,22 +32,25 @@ public class TableManager
 
     public bool NewRound(List<Chip> chips)
     {
-        if(GameInstance.RoundState != GameStates.AwaitingBet)
+        if(GameInstance.Status != GameStates.AwaitingBet)
             return false;
         SelectedPlayer.Pot = chips; // TEMPORARY CHIP TESTER
-        GameInstance.StartNewRound(Players);
+        GameInstance.StartNewRound(Players, Dealer);
+        TableUpdate?.Invoke();
         return true;
     }
 
     public bool PlayerHit()
     {
         GameInstance.Hit(SelectedPlayer);
+        TableUpdate?.Invoke();
         return true;
     }
 
     public bool PlayerStand()
     {
         GameInstance.Stand(SelectedPlayer);
+        TableUpdate?.Invoke();
         return true;
     }
 
