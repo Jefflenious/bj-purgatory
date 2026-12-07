@@ -12,6 +12,9 @@ public class BlackjackRules
     public float BlackjackWinPayout = 2.5f;
     public float PushPayout = 1f;
     public float LossPayout = 0f;
+    public float LoserTaxPercent = 0.2f;
+    public int LoserTaxQuota = 1;
+    public int WinStreakQuota = 0;
 
 
     // Round Start Rules

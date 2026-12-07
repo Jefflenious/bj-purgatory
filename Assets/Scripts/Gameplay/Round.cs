@@ -1,24 +1,97 @@
 using System.Collections.Generic;
+using System.Dynamic;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 public enum GameStates
 {AwaitingBet, Initializng, PlayersTurn, DealersTurn, Results}
 public class Round
 {
-    private Deck _shoe;
-    private Deck  _discards;
-    public List<Hand> Players { get; private set; }
-    public Hand Dealer { get; private set; }
-    public GameStates Status { get; private set; }
-    private BlackjackRules _rules;
+    // Variables
 
-    public Round(BlackjackRules r, List<Hand> players, Hand dealer)
+    public List<Hand> Players;
+    public Hand Dealer;
+    public GameStates Status;
+    public event System.Action<Hand, bool> HandToCollect;
+    public event System.Action PlayerUpdate;
+    public event System.Action<string> ErrorOutput;
+    
+    // Private References
+    private Deck _shoe;
+    private Deck _discards;
+    private BlackjackRules _rules;
+    
+    // Action Queue System
+    public struct Step
     {
-        _rules = r;
+        public System.Action Action;
+        public float Delay;
+    }
+    
+    public readonly Queue<Step> Steps = new Queue<Step>();
+
+    private void Enqueue(System.Action action, float delay)
+    {
+        Steps.Enqueue(new Step() { Action = action, Delay = delay });
+    }
+    
+    // Construction
+    public Round(BlackjackRules rules, List<Hand> players, Hand dealer)
+    {
+        PushNewRules(rules);
         Players = players;
         Dealer = dealer;
         _shoe = new Deck();
+        _discards = new Deck();
         Status = GameStates.AwaitingBet;
+    }
+    
+    // Table Input Functions
+    public void Hit(Hand player)
+    {
+        if (Status != GameStates.PlayersTurn)
+        {
+            ErrorRound(1);
+            return;
+        }
+        else
+        {
+            InitiateDrawCard(player);
+            Enqueue(RoundTick, _rules.ActionDelay);
+        }
+    }
+    public void Stand(Hand player)
+    {
+        if (Status != GameStates.PlayersTurn)
+        {
+            ErrorRound(1);
+            return;
+        }
+        else
+        {
+            HandStand(player);
+            Enqueue(RoundTick, _rules.ActionDelay);
+        }
+    }
+    public void Double()
+    {
+        
+    }
+    public void Split()
+    {
+        
+    }
+    public void PlaceBet()
+    {
+        
+    }
+    public void SkipResults()
+    {
+        
+    }
+    public void PushNewRules(BlackjackRules rules)
+    {
+        _rules = rules;
     }
     public void StartNewRound(List<Hand> playerList, Hand dealer)
     {
@@ -27,30 +100,208 @@ public class Round
         Status = GameStates.Initializng;
         InitializeNewRound();
     }
-    public void UpdateRules(BlackjackRules r) {_rules = r;}
-    public bool Hit(Hand p)
+    public Hand GetNextPlayer()
     {
-        if(Status != GameStates.PlayersTurn)
-            return false;
-        for(int i = 0; i < _rules.PlayerDrawPerHit; i++)
-            {        
-            Card c = _shoe.DealCard();
-            if (c == null)
-                continue; 
-            p.AddCard(c);
-            }
-        RoundTick();
-        return true;   
+        foreach (var hand in Players)
+        {
+            if (CheckActive(hand))
+                return hand;
+        }
+
+        return null;
+    }
+    public void GetUITick()
+    {
+        
     }
 
-    public bool Stand(Hand p)
+    
+    // State Change Functions
+    private void AwaitingBet()
     {
-        if(Status != GameStates.PlayersTurn)
-            return false;
-        p.Status = HandStatus.Stand;
-        RoundTick();
-        return true;
+        Status = GameStates.AwaitingBet;   
     }
+    private void Initializing()
+    {
+        Status = GameStates.Initializng;   
+    }
+    private void PlayersTurn()
+    {
+        PlayerUpdate?.Invoke();
+        Status = GameStates.PlayersTurn;
+    }
+    private void DealerTurn(int whenStand, int cardPerHit, int challengerScore, bool doStand, bool doStandOnWin, bool standsOnSoft)
+    {
+        // Just in case there are no cards
+        if (_shoe.Cards.Count == 0)
+        {
+            InitiateFinalJudgements();
+            return;
+        }
+        int dealerScore = Dealer.GetScore();
+        bool isSoft = Dealer.State == HardState.Soft;
+        bool mustHit = dealerScore < whenStand ||
+                       (dealerScore == whenStand
+                        && isSoft
+                        && !standsOnSoft);
+        if (dealerScore > _rules.BustNumber)
+            InitiateFinalJudgements();
+        else if (doStandOnWin && dealerScore > challengerScore)
+            InitiateFinalJudgements();
+        else if (doStand && !mustHit)
+            InitiateFinalJudgements();
+        else
+        {
+            for (int i = 0; i < cardPerHit; i++)
+            {
+                Enqueue(() => DrawCard(Dealer, false), 
+                    _rules.DrawDelay);
+            }
+
+        Enqueue(() => DealerTurn(whenStand, 
+                cardPerHit, challengerScore, 
+                doStand, doStandOnWin, standsOnSoft), 
+                _rules.ActionDelay);
+        }
+    }
+    private void Results()
+    {
+        
+    }
+    
+    // Hand Interaction Functions
+    private void HandInactive(Hand player)
+    {
+        player.Status = HandStatus.Inactive;
+    }
+    private void HandStand(Hand player)
+    {
+        player.Status = HandStatus.Stand;
+        PlayerUpdate?.Invoke();
+    }
+    private void HandActive(Hand player)
+    {
+        player.Status = HandStatus.Active;
+    }
+    private void HandLose(Hand player)
+    {
+        player.Status = HandStatus.Lose;
+        HandToCollect?.Invoke(player, false);
+        PlayerUpdate?.Invoke();
+    }
+    private void HandDraw(Hand player)
+    {
+        player.Status = HandStatus.Draw;
+        HandToCollect?.Invoke(player, false);
+        PlayerUpdate?.Invoke();
+    }
+
+    private void HandWin(Hand player, bool bj = false)
+    {
+        player.Status = HandStatus.Win;
+        HandToCollect?.Invoke(player, bj);
+        PlayerUpdate?.Invoke();
+    }
+
+    private void RevealAllHands()
+    {
+        foreach (var hand in Players)
+        {
+            foreach (Card card in hand.Cards)
+            {
+                if(card.Hidden)
+                    Enqueue(() => RevealCardInHand(hand, card), _rules.ActionDelay);
+            }
+        }
+        foreach (Card card in Dealer.Cards)
+        {
+            if(card.Hidden)
+                Enqueue(() => RevealCardInHand(Dealer, card), _rules.ActionDelay);
+        }
+    }
+    private void RevealCardInHand(Hand player, Card card)
+    {
+        player.RevealCard(card);
+    }
+    private void RemoveCardFromHand()
+    {
+        
+    }
+    private void SendCardToHand(Card card, Hand player, Hand source = null)
+    {
+        if (source == null)
+        {
+            player.AddCard(card);
+        }
+    }
+    private bool CheckBust(Hand player)
+    {
+        // Status can only change during player's turn
+        if (player.Status == HandStatus.Lose && Status != GameStates.PlayersTurn)
+            return true;
+        
+        int bustNubmer = _rules.BustNumber;
+        int playerScore = player.GetScore();
+        return bustNubmer <  playerScore;
+    }
+    private bool CheckBlackjack(Hand player)
+    {
+        // Rule: Don't hold more cards than starting cards, match the current bust number
+        bool isDealer = Dealer == player;
+        int startingHandCount = isDealer ? _rules.DealerStartingCards : _rules.PlayerStartingCards;
+        int bustNumber = _rules.BustNumber;
+        if (player.Cards.Count <= startingHandCount && player.GetScore(true) == bustNumber)
+            return true;
+
+        return false;
+    }
+    private bool CheckWin(Hand player)
+    {
+        // You can only ask for a draw check when it's dealer's turn
+        if (Status != GameStates.DealersTurn)
+            return false;
+        if (player.Status == HandStatus.Win)
+            return true;
+        
+        if (player.GetScore(true) > Dealer.GetScore(true))
+            return true;
+        
+        return false;
+    }
+    private bool CheckDraw(Hand player)
+    {
+        // You can only ask for a draw check when it's dealer's turn
+        if (Status != GameStates.DealersTurn)
+            return false;
+        if (player.Status == HandStatus.Draw)
+            return true;
+
+        if (player.GetScore(true) == Dealer.GetScore(true))
+            return true;
+        return false;
+    }
+    private bool CheckActive(Hand player)
+    {
+        // You can't checkactive when it's not player's turn
+        if (Status != GameStates.PlayersTurn)
+            return false;
+        if (player.Status == HandStatus.Active)
+            return true;
+        return false;
+    }
+    private bool CheckStand(Hand player)
+    {
+        if (player.Status == HandStatus.Stand)
+            return true;
+        // This only works during Player's turn
+        if (Status != GameStates.PlayersTurn)
+            return false;
+        if (!CheckBust(player) && player.GetScore() == _rules.BustNumber)
+            return true;
+        return false;
+    }
+
+    // Deck Interaction Functions
     private void UpdateShoe()
     {
         if (_shoe == null)
@@ -63,176 +314,285 @@ public class Round
             _discards = new Deck();
         }
     }
-
-    private void DrawNewHand(Hand p, bool isDealer = false)
+    private void DrawCard(Hand hand, bool isCardHidden)
     {
-        if(isDealer)
-            for(int i = 0; i < _rules.DealerStartingCards; i++)
-                {p.AddCard(_shoe.DealCard(_rules.DealerStartingHiddenCards > i));}
+        Card card = _shoe.DealCard(isCardHidden);
+        if (card == null)
+        {
+            ErrorRound(2);
+            return;
+        }
+        SendCardToHand(card, hand);
+    }
+    private void DiscardCard()
+    {
+        
+    }
+
+    // Game Logic Process Functions
+    private void InitiateDrawCard(Hand hand, bool isStartingHand = false)
+    {
+        bool isDealer = (Dealer == hand);
+        int drawAmount;
+        int hiddenCount = 0;
+        // Decide how many to draw based on rules
+        if (isStartingHand)
+        { 
+            HandActive(hand);
+            drawAmount  = isDealer ? _rules.DealerStartingCards : _rules.PlayerStartingCards;
+            hiddenCount = isDealer ? _rules.DealerStartingHiddenCards : _rules.PlayerStartingHiddenCards;
+        }
         else
-            for(int i = 0; i < _rules.PlayerStartingCards; i++)
-                {p.AddCard(_shoe.DealCard(_rules.PlayerStartingHiddenCards > i));}         
+        { 
+            drawAmount = isDealer ? _rules.DealerDrawPerHit : _rules.PlayerDrawPerHit;
+        }
+        for (int i = 0; i < drawAmount; i++)
+        {
+            bool hide = i >= drawAmount - hiddenCount;
+            Enqueue(() => DrawCard(hand, hide), _rules.DrawDelay);
+        }
     }
     private void InitializeNewRound()
     {
-        UpdateShoe();   // fill the shoe before anyone draws
-        foreach (Hand p in Players)
-        {
-            p.Clear();
-            p.Status = HandStatus.Active;
-            DrawNewHand(p);
-        }
+        UpdateShoe();
         Dealer.Clear();
         Dealer.Status = HandStatus.Active;
-        DrawNewHand(Dealer, true);
-        if (!PreTurnCheck()) PlayerTurn(); else DealerTurn();
-    }
-    private void RoundTick()
-    {
-        foreach(Hand p in Players)
+        foreach (Hand player in Players)
         {
-            if(p.Status == HandStatus.Active && p.GetScore() > _rules.BustNumber)
-                {p.Lose();}
-            else if(p.Status == HandStatus.Active && p.GetScore() == _rules.BustNumber)
-                {p.Stand();}
+            player.Clear();
+            HandActive(player);
+            InitiateStartingHand(player);
+        }
+        InitiateStartingHand(Dealer);
+        Enqueue(FinishDeal, _rules.ActionDelay);
+    }
+
+    private void FinishDeal()
+    {
+        if (CheckEarlyWin())
+        {
+            InitiateDealerTurn();
+            return;
+        }
+        InitiatePlayersTurn();
+    }
+    private void InitiateStartingHand(Hand player, bool isDealer = false)
+    {
+        /*      ATTENTION
+         *      This function is reserved
+         *      Normally in blackjack players take turns when it comes to
+         *      drawing cards, so this is reserved for that function
+         */
+        InitiateDrawCard(player, true);
+    }
+    private bool CheckEarlyWin()
+    {
+        // Return = true means Dealer should get a turn
+        // Return = false means continue as usual
+        bool dealerBjShow = _rules.DealerBlackjackInstaShow;
+        bool playerBJInstaWin = _rules.PlayerBlackjackTriggerWin;
+        bool dealerBJOverrides =  _rules.DealerBlackjackNoContest;
+        bool playerBJForAll = _rules.PlayerBlackjackForAll;
+        
+        // No early win if neither of the first 2 options are activated
+        if (!dealerBjShow && !playerBJInstaWin)
+            return false;
+        bool dealerHasABJ = CheckBlackjack(Dealer);
+        
+        // Override rule check, all players lose no matter what if this is true
+        if (dealerBJOverrides && dealerHasABJ && dealerBjShow)
+        {
+            foreach (var player in Players)
+            {
+                HandLose(player);
+                // ADD ENQUEUE HERE LATER
+            }
+            HandWin(Dealer);
+            return true;
+        }
+        
+        // Niche rule, one player BJ can save everyone if this rule is at play
+        if (playerBJForAll && dealerHasABJ && dealerBjShow)
+        {
+            bool saved = false;
+            foreach (var player in Players)
+            {
+                if (CheckBlackjack(player))
+                    saved = true;
+            }
+
+            if (saved)
+            {
+                foreach (var player in Players)
+                {
+                    HandStand(player);
+                }
+                return true;
+                // ENQUEUE MARKER
+            }
+
+            foreach (var player in Players)
+            {
+                HandLose(player);
+            }
+            HandWin(Dealer);
+            return true;
+            // ENQUEUE MARKER
+        }
+        
+        // Lastly, if dealer early shows his blackjack do this
+        if (dealerBjShow && dealerHasABJ)
+        {
+            foreach (var player in Players)
+            {
+                HandStand(player);
+            }
+            return true;
+            //ENQUEUE MARKER
+        }
+        
+        // Before we proceed, let's make sure the players can actually early win
+        if (!playerBJInstaWin)
+            return false;
+        
+        // Now here's the player BJ only section
+        List<Hand> bjHands = new List<Hand>();
+        foreach (var player in Players)
+            if (CheckBlackjack(player)) bjHands.Add(player);
+        
+        // If there are no blackjacks then just stop
+        if (bjHands.Count == 0)
+            return false;
+        
+        // If the oneforall rule is on then everybody wins
+        if (playerBJForAll)
+        {
+            foreach (var player in Players)
+            {
+                HandWin(player, true);
+            }
+            return true;
+        }
+        
+        // Otherwise every blackjack wins and the game continues
+        foreach (var player in bjHands)
+        {
+            HandWin(player, true);
         }
 
-        for(int i = 0; i < Players.Count; i++)
-            if(Players[i].Status == HandStatus.Active) return;
-        else
-            DealerTurn();        
+        return false;
     }
-    private bool PreTurnCheck()
+    private bool CheckAnyActivePlayer(bool isDealerAsking = false)
     {
-        if(_rules.DealerBlackjackNoContest && _rules.DealerBlackjackInstaShow && _rules.BustNumber == Dealer.GetScore(true))
-            foreach(Hand p in Players)
-                {p.Lose(); return true;}
-        if(_rules.DealerBlackjackInstaShow && _rules.BustNumber == Dealer.GetScore(true))
-            foreach(Hand p in Players)
-                {p.Stand(); return true;}
-        if(_rules.PlayerBlackjackTriggerWin && !_rules.PlayerBlackjackNoContest)
+        foreach (var player in Players)
         {
-            foreach(Hand p in Players)
-            {if(p.GetScore(true) == _rules.BustNumber && p.Cards.Count == 2) p.Win();}
-            return false;
+            if (CheckActive(player) && !isDealerAsking)
+                return true;
+            if (CheckStand(player) && isDealerAsking)
+                return true;
         }
         return false;
     }
-    private void PlayerTurn()
+
+    private void InitiatePlayersTurn()
     {
-        foreach (Hand p in Players)
-            if (p.Status == HandStatus.Active)
-            {
-                Status = GameStates.PlayersTurn;
-                return;
-            }
-        JudgeFinalResults();
+        PlayersTurn();
+        if (!CheckAnyActivePlayer())
+            InitiateDealerTurn();
     }
-    private void DealerTurn()
+    private void InitiateDealerTurn()
     {
         Status = GameStates.DealersTurn;
-        foreach(Hand p in Players)
-            p.RevealHand();
-        Dealer.RevealHand();
-        while (Dealer.GetScore() < _rules.DealerStandsOn)
-            {Card card = _shoe.DealCard();
-            if (card == null) break;
-            Dealer.AddCard(card);}
-        if(Dealer.GetScore(true) > _rules.BustNumber)
-            Dealer.Lose();
-        JudgeFinalResults();
-    }
-    private void JudgeFinalResults()
-    {
-        int dscore = Dealer.GetScore(true);
-        foreach(Hand p in Players)
+        // We reveal all hands no matter what at this point
+        RevealAllHands();
+        
+        // And then dealer doesn't have to take a turn if he has no opponents
+        if (!CheckAnyActivePlayer(true))
         {
-            if(p.Status != HandStatus.Stand) continue;
-            int pscore = p.GetScore(true);
-            if(Dealer.Status == HandStatus.Lose)
-                p.Win();
-            else if(dscore < pscore)
-                p.Win();
-            else if(dscore == pscore)
-                p.Draw();
-            else if(dscore > pscore)
-                p.Lose();
-            else
-                p.Lose();
+            Enqueue(InitiateFinalJudgements, _rules.ActionDelay);
+            return;
         }
-
-        Status = GameStates.AwaitingBet;
-    }
-
-    // Chip Process
-    public List<Chip> CollectPot()
-    {
-        return ProcessPot(); // WHY THE FUCK DOES THIS EVEN EXIST? CAUSE FUCK YOU THAT'S WHY
-    }
-    private List<Chip> ProcessPot()
-    {
-        List<Hand> toCollect = new List<Hand>();
-        toCollect = CheckCollectables();
-        List<Chip> collected = new List<Chip>();
-
-        float winMultiplier = _rules.NormalWinPayout;
-        float drawMultiplier = _rules.PushPayout;
-        float loseMultiplier = _rules.LossPayout;
-        float bjMultiplier = _rules.BlackjackWinPayout;
-
-        foreach(Hand player in toCollect)
+        
+        // If we're past everything, the dealer fights for it's life
+        int whenStand = _rules.DealerStandsOn;
+        int cardPerHit = _rules.DealerDrawPerHit;
+        bool doStand = !_rules.DealerIgnoresStandLimit;
+        bool doStandOnWin = _rules.DealerStandsOnWin;
+        bool standsOnSoft = _rules.DealerStandsOnSoft;
+        int challengerScore = 0;
+        foreach (var player in Players)
         {
-            if(player.Status == HandStatus.Win)
-            {
-                if(player.Cards.Count == 2)
-                {
-                    collected.AddRange(PotMultiplier(player.Pot, bjMultiplier));
-                    player.Pot.Clear();
-                }
-                else
-                {
-                    collected.AddRange(PotMultiplier(player.Pot, winMultiplier));
-                    player.Pot.Clear();
-                }
-            }
-            if(player.Status == HandStatus.Draw)
-            {
-                collected.AddRange(PotMultiplier(player.Pot, drawMultiplier));
-                player.Pot.Clear();
-            }
-            if(player.Status == HandStatus.Lose)
-            {
-                collected.AddRange(PotMultiplier(player.Pot, loseMultiplier));
-                player.Pot.Clear();
-            }
+            if (challengerScore < player.GetScore() 
+                && player.Status == HandStatus.Stand)
+                challengerScore = player.GetScore();
         }
+        
+        Enqueue(() => DealerTurn(whenStand, cardPerHit, 
+            challengerScore, doStand, doStandOnWin, 
+            standsOnSoft), _rules.ActionDelay);
+    }
+    private void InitiateFinalJudgements()
+    {
+        if(Status != GameStates.DealersTurn)
+            RevealAllHands();
+        Status = GameStates.Results;
+        int dealerScore = Dealer.GetScore(true);
+        bool dealerBust = dealerScore > _rules.BustNumber;
 
-        return collected;
-    }
-    private List<Hand> CheckCollectables()
-    {
-        List<Hand> collectables = new List<Hand>();
-        foreach(Hand player in Players)
+        foreach (var player in Players)
         {
-            if(player.Status == HandStatus.Lose 
-            || player.Status == HandStatus.Win 
-            || player.Status == HandStatus.Draw)
+            if (player.Status != HandStatus.Stand) continue;
+            int score = player.GetScore(true);
+            
+            if (dealerBust ||  score > dealerScore) HandWin(player);
+            else if (score == dealerScore) HandDraw(player);
+            else HandLose(player);
+        }
+        
+        Enqueue(() => { }, 2f);
+        Enqueue(AwaitingBet, _rules.ActionDelay);
+        
+        // THIS NEEDS TO BE SEND TO Results() QUEUED ONE AT A TIME LATER
+    }
+    private void RoundTick()
+    {
+        foreach (var player in Players)
+        {
+            if (!CheckActive(player))
+                continue;
+            if (CheckBust(player))
             {
-                collectables.Add(player);
+                HandLose(player);
             }
-        }
-        return collectables;
+
+            else if (CheckStand(player))
+            {
+                HandStand(player);
+            }
     }
-    private List<Chip> PotMultiplier(List<Chip> chips, float multiplier)
+
+        if (CheckAnyActivePlayer()) return;
+        InitiateDealerTurn();
+    }
+    private void SendConcludedHandToTable()
     {
-        List<Chip> result = new List<Chip>();
-        foreach (Chip chip in chips)
-        {
-            int copies = Mathf.RoundToInt(multiplier);
-            for (int i = 0; i < copies; i++)
-                result.Add(new Chip(chip.Type));
-        }
-        return result;
+        
     }
+    private void ErrorRound(int errorCode)
+    {
+        if (errorCode == 1)
+            Debug.Log("It's not player's turn!");
+        if (errorCode == 2)
+            Debug.Log("No more cards to draw!");
+    }
+    private void CauseUITick()
+    {
+        
+    }
+    private void CauseUICardDrawTick()
+    {
+        
+    }
+    
 
 }

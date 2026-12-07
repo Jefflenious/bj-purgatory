@@ -7,7 +7,7 @@ public enum HardState
 }
 
 public enum HandStatus
-{Active, Stand, Lose, Draw, Win}
+{Inactive, Active, Stand, Lose, Draw, Win}
 
 public class Hand
 {
@@ -20,6 +20,7 @@ public class Hand
     public Hand()
     {
         Cards = new List<Card>();
+        Pot =  new List<Chip>();
     }
 
     public void AddCard(Card card)

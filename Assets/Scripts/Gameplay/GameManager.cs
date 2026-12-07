@@ -5,21 +5,22 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    public GameView view;
+    [SerializeField] private BlackjackRules rules = new BlackjackRules();
     private BankManager _banker;
     private List<TableManager> _tables;
     private TableManager _selectedtable;
     [SerializeField] private UIMaster _ui;
-    [SerializeField] private CardViewManager cardViewManager;
     void Start()
     {
         _tables = new List<TableManager>();
-        TableManager whitetable = new TableManager(ChipType.White);
+        TableManager whitetable = new TableManager(ChipType.White, rules);
         _tables.Add(whitetable);
         _selectedtable = _tables[0];
         _banker = new BankManager();
         _banker.CreateTokens(100, ChipType.White);
         _ui.InitiateUI(_banker, _selectedtable);
+        _selectedtable.CallBank += _banker.Called;
+        _ui.PlayerSeatClicked += OnSeatClicked;
     }
 
     void Update()
@@ -39,11 +40,12 @@ public class GameManager : MonoBehaviour
 
     public void Next()
     {
-        List<Chip> bet = new List<Chip>();
-        bet = _banker.TransferChips(1,  ChipType.White);
-        _selectedtable.NewRound(bet);
+        _selectedtable.NewRound();
     }
-
+    private void OnSeatClicked(int playerIndex)
+    {
+        _selectedtable.GetClick(playerIndex);
+    }
 
     public void PullTableUpdates()
     {

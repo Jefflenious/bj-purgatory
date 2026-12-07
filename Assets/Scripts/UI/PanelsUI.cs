@@ -1,16 +1,39 @@
 using UnityEngine;
-
+using UnityEngine.UI;
 public class PanelsUI : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private GameObject playerPanel;
+    [SerializeField] private GameObject betPanel;
+    private TableManager _table;
+    public void Bind(TableManager table)
     {
-        
+        if (_table != null) _table.TableUpdate -= Refresh;
+        _table = table;
+        _table.TableUpdate += Refresh;
+        Refresh();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void Refresh()
     {
+        if(_table.GameInstance.Status == GameStates.AwaitingBet)
+            ShowPanel(betPanel);
+        else
+            HidePanel(betPanel);
         
+        if(_table.GameInstance.Status == GameStates.PlayersTurn)
+            ShowPanel(playerPanel);
+        else
+            HidePanel(playerPanel);
+
+    }
+
+    public void ShowPanel(GameObject panel)
+    {
+        panel.SetActive(true);
+    }
+
+    public void HidePanel(GameObject panel)
+    {
+        panel.SetActive(false);
     }
 }

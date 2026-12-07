@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5574565176166851285}
   - component: {fileID: 5993210822857898530}
-  - component: {fileID: 6567486815015358797}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -45,21 +44,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 763dc56ce8c509f43b05d39e79fa09be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  view: {fileID: 6567486815015358797}
-  cardViewManager: {fileID: 0}
---- !u!114 &6567486815015358797
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4529604954956058324}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: eed6a657300028d4baa6dfe0a527c273, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameView
-  playerScoreText: {fileID: 0}
-  dealerScoreText: {fileID: 0}
-  resultText: {fileID: 0}
-  balanceText: {fileID: 0}
+  _ui: {fileID: 0}

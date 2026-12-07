@@ -3,6 +3,8 @@ using System;
 
 public class BankManager
 {
+    public delegate List<Chip> BankCallHandler(ChipType type, List<Chip> chips = null, int request = 0);
+    public event BankCallHandler CallBank;
     public event System.Action BalanceChanged;
     public List<ChipBank> Banks  {get; private set;}
     public BankManager()
@@ -65,5 +67,14 @@ public class BankManager
             chips.Add(chip);
         }
         ReceieveChips(chips);
+    }
+
+    public List<Chip> Called( ChipType type, List<Chip> chips = null, int request = 0)
+    {
+        if(chips != null)
+            ReceieveChips(chips);
+        if (request > 0)
+            return TransferChips(request, type);
+        return null;
     }
 }
