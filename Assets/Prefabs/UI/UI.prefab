@@ -10,6 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 3747098610213451660}
   - component: {fileID: 3654647469715958636}
+  - component: {fileID: 3518446868984167835}
+  - component: {fileID: 6016404888746833875}
+  - component: {fileID: 3075802479663537380}
   m_Layer: 0
   m_Name: UI
   m_TagString: Untagged
@@ -26,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 3146654923015492346}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1082.4701, y: 563.08997, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -44,3 +47,70 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4eb701ad8d7341348883c0c73ca66645, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  mainHUD: {fileID: 3518446868984167835}
+  tableUI: {fileID: 6016404888746833875}
+  panelsUI: {fileID: 3075802479663537380}
+--- !u!114 &3518446868984167835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3146654923015492346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2eec77f931c83dd42833b9a3ad43dafe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MainHUD
+  chipText: {fileID: 0}
+  statusText: {fileID: 0}
+--- !u!114 &6016404888746833875
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3146654923015492346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6e13652d8f27354b91bade2f7e54048, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TableUI
+  cardPrefab: {fileID: 41378625666992277, guid: 6399c3771fe06e040ad2ac3a3079c3a4, type: 3}
+  containerPrefab: {fileID: 5965390280604041637, guid: 22c47a8089fabb145ab9a7549e1cfa9e, type: 3}
+  potPrefab: {fileID: 41378625666992277, guid: db345e44e63c2e5418fbd34c405626b1, type: 3}
+  cardSprites: {fileID: 11400000, guid: ed44848068f582942bbc450e15692acb, type: 2}
+  cardAnchorsName: cardAnchors
+  potTextName: potText
+  countTextName: countText
+  canvas: {fileID: 0}
+  playerPositions:
+  - {x: 0, y: 100}
+  - {x: 0, y: -300}
+  - {x: 300, y: -250}
+  - {x: -300, y: -250}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  anchorPositions:
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+  - {x: 0, y: 0}
+--- !u!114 &3075802479663537380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3146654923015492346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8ce504ae0a90be41b51c76d91b631aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PanelsUI
+  playerPanel: {fileID: 0}
+  betPanel: {fileID: 0}

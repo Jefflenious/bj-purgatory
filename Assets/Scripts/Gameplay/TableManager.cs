@@ -15,6 +15,8 @@ public class TableManager
     public List<Chip> Pot;
     public BlackjackRules rules;
     public Hand SelectedPlayer;
+    public int CurrentBet = 1;
+    public int BetCap = 500;
 
     public TableManager(ChipType color, BlackjackRules r) // HOMELESS SHIT, MAKE CODES LATER
     {
@@ -34,11 +36,23 @@ public class TableManager
 
     // Queue Section
     private float _wait;
+    private bool _roundIsBusy;
+
     public void Tick(float _deltaTime)
     {
-        if (_wait > 0) { _wait -= _deltaTime; return; }
-        if (GameInstance.Steps.Count == 0) return;
+        if (_wait > 0)
+        {
+            _wait -= _deltaTime;
+            return;
+        }
 
+        if (GameInstance.Steps.Count == 0)
+        {
+            _roundIsBusy = false;
+            return;
+        }
+        
+        _roundIsBusy = true;
         Round.Step s = GameInstance.Steps.Dequeue();
         s.Action();
         _wait = s.Delay;
@@ -47,8 +61,11 @@ public class TableManager
 
     public bool NewRound()
     {
+        if (_roundIsBusy)
+            return false;
         if(GameInstance.Status != GameStates.AwaitingBet)
             return false;
+        SelectedPlayer = null;
         GameInstance.StartNewRound(Players, Dealer);
         TableUpdate?.Invoke();
         return true;
@@ -56,6 +73,8 @@ public class TableManager
 
     public bool PlayerHit()
     {
+        if (_roundIsBusy)
+            return false;
         GameInstance.Hit(SelectedPlayer);
         TableUpdate?.Invoke();
         return true;
@@ -63,17 +82,83 @@ public class TableManager
 
     public bool PlayerStand()
     {
+        if (_roundIsBusy)
+            return false;
         GameInstance.Stand(SelectedPlayer);
         TableUpdate?.Invoke();
         return true;
     }
 
+    public bool PlayerDouble()
+    {
+        if (_roundIsBusy)
+            return false;
+        int pot = SelectedPlayer.Pot.Count;
+        List<Chip> bet = new List<Chip>();
+        bet = CallBank?.Invoke(TableColor, request: pot);
+        if (bet == null)
+            return false;
+        GameInstance.Double(SelectedPlayer, bet);
+        return true;
+    }
+
+    public bool PlayerSplit()
+    {
+        return true;
+    }
+
     public void PlaceBet(Hand player)
     {
-        List<Chip> c = CallBank?.Invoke(TableColor, request: 1);
-        player.Pot.AddRange(c);
+        List<Chip> c = CallBank?.Invoke(TableColor, request: CurrentBet);
+        if (c != null)
+            player.Pot.AddRange(c);
         TableUpdate?.Invoke();
     }
+
+    public void RemoveBet(Hand player)
+    {
+        if (player.Pot == null)
+            return;
+        List<Chip> c = new List<Chip>();
+        c.AddRange(player.Pot);
+        player.Pot.Clear();
+        CallBank?.Invoke(TableColor, c);
+    }
+
+    public void PlaceBetOnAll()
+    {
+        foreach (var player in Players)
+        {
+            PlaceBet(player);
+        }
+        TableUpdate?.Invoke();
+    }
+
+    public void RemoveAllBets()
+    {
+        foreach (var player in Players)
+        {
+            RemoveBet(player);
+        }
+        TableUpdate?.Invoke();
+    }
+
+    public void AddBetValue(int amount)
+    {
+        int bet = CurrentBet;
+        bet += amount;
+        if (bet < 1)
+            CurrentBet = 1;
+        else if (bet > BetCap)
+            CurrentBet = BetCap;
+        else if (CurrentBet == 1 && amount != 1)
+            CurrentBet = amount;
+        else
+            CurrentBet = bet;
+        
+        TableUpdate?.Invoke();
+    }
+    
 
     public HandStatus GetPlayerState()
     {
@@ -91,28 +176,32 @@ public class TableManager
 
     public void UpdatePlayer()
     {
-        if (SelectedPlayer != null || SelectedPlayer.Status != HandStatus.Active)
+        if (SelectedPlayer == null)
+            SelectPlayer(GameInstance.GetNextPlayer());
+        else if (SelectedPlayer.Status != HandStatus.Active)
+            SelectPlayer(GameInstance.GetNextPlayer());
+        else
             return;
-        SelectedPlayer = GameInstance.GetNextPlayer();
+        TableUpdate?.Invoke();
     }
     public void SelectPlayer(Hand player)
     {
-        if(player == null)
+        if(player != null && player.Status == HandStatus.Active)
             SelectedPlayer = player;
+        TableUpdate?.Invoke();
     }
 
     public void GetClick(int index)
     {
         if (GameInstance.Status == GameStates.AwaitingBet)
         {
-            SelectedPlayer = Players[index];
-            PlaceBet(SelectedPlayer);
-            return;
+            PlaceBet(Players[index]);
         }
         else if (GameInstance.Status == GameStates.PlayersTurn && Players[index].Status == HandStatus.Active)
         {
-            SelectedPlayer = Players[index];
+            SelectPlayer(Players[index]);
         }
+        TableUpdate?.Invoke();
     }
 
     public void CollectHand(Hand player, bool isItBlackjack)

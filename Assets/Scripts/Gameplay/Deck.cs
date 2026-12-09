@@ -26,6 +26,8 @@ public class Deck
                     Cards.Add(card);
                 }
             }
+
+        DeckExpired = false;
         AssignCutCard();
     }
 
@@ -73,5 +75,15 @@ public class Deck
         if (hide) {card.Hidden = true;}
         Cards.RemoveAt(0);
         return card;
+    }
+
+    public void RecieveCard(Card card)
+    {
+        Cards.Add(card);
+    }
+    public void RecieveCard(List<Card> cards)
+    {
+        foreach (Card card in cards)
+            Cards.Add(card);
     }
 }

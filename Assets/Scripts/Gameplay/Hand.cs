@@ -16,7 +16,9 @@ public class Hand
     public List<Chip> Pot;
     public HandStatus Status;
     public int WinStreak;
-
+    public bool FirstMove;
+    public bool IsSplit;
+    
     public Hand()
     {
         Cards = new List<Card>();

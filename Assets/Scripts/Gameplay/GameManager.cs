@@ -37,15 +37,51 @@ public class GameManager : MonoBehaviour
     {
         _selectedtable.PlayerStand();
     }
+    public void Double()
+    {
+        _selectedtable.PlayerDouble();
+    }
+    public void Split()
+    {
+        _selectedtable.PlayerSplit();
+    }
 
     public void Next()
     {
         _selectedtable.NewRound();
     }
+
+    public void FirstBetButton()
+    {
+        int number = new int();
+        number -= 50;
+        _selectedtable.AddBetValue(number);
+    }
+    public void SecondBetButton()
+    {
+        _selectedtable.AddBetValue(1);
+    }
+    public void ThirdBetButton()
+    {
+        _selectedtable.AddBetValue(10);
+    }
+
+    public void BetAllButton()
+    {
+        _selectedtable.PlaceBetOnAll();
+    }
+
+    public void ResetBetButton()
+    {
+        _selectedtable.RemoveAllBets();
+    }
+    
     private void OnSeatClicked(int playerIndex)
     {
         _selectedtable.GetClick(playerIndex);
     }
+    
+    
 
     public void PullTableUpdates()
     {

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Dynamic;
+using UnityEditor.PackageManager;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -7,7 +8,7 @@ public enum GameStates
 {AwaitingBet, Initializng, PlayersTurn, DealersTurn, Results}
 public class Round
 {
-    // Variables
+#region Variables
 
     public List<Hand> Players;
     public Hand Dealer;
@@ -15,13 +16,15 @@ public class Round
     public event System.Action<Hand, bool> HandToCollect;
     public event System.Action PlayerUpdate;
     public event System.Action<string> ErrorOutput;
-    
-    // Private References
+#endregion
+
+#region Private References
     private Deck _shoe;
     private Deck _discards;
     private BlackjackRules _rules;
-    
-    // Action Queue System
+#endregion
+
+#region Action Queue System
     public struct Step
     {
         public System.Action Action;
@@ -34,8 +37,9 @@ public class Round
     {
         Steps.Enqueue(new Step() { Action = action, Delay = delay });
     }
-    
-    // Construction
+#endregion
+
+#region Construction
     public Round(BlackjackRules rules, List<Hand> players, Hand dealer)
     {
         PushNewRules(rules);
@@ -45,8 +49,9 @@ public class Round
         _discards = new Deck();
         Status = GameStates.AwaitingBet;
     }
-    
-    // Table Input Functions
+#endregion
+
+#region Table Input Functions
     public void Hit(Hand player)
     {
         if (Status != GameStates.PlayersTurn)
@@ -73,9 +78,24 @@ public class Round
             Enqueue(RoundTick, _rules.ActionDelay);
         }
     }
-    public void Double()
+    public void Double(Hand player, List<Chip> chips)
     {
-        
+        if (Status != GameStates.PlayersTurn)
+        {
+            ErrorRound(1);
+        }
+        else if (player.FirstMove)
+        {
+            ErrorRound(3);
+        }
+        else
+        {
+            player.Pot.AddRange(chips);
+            player.FirstMove = true;
+            InitiateDrawCard(player);
+            HandStand(player);
+            Enqueue(RoundTick, _rules.ActionDelay);
+        }
     }
     public void Split()
     {
@@ -87,7 +107,10 @@ public class Round
     }
     public void SkipResults()
     {
+        if (Status != GameStates.Results)
+            return;
         
+        Status = GameStates.AwaitingBet;
     }
     public void PushNewRules(BlackjackRules rules)
     {
@@ -97,7 +120,6 @@ public class Round
     {
         Players = playerList;
         Dealer = dealer;
-        Status = GameStates.Initializng;
         InitializeNewRound();
     }
     public Hand GetNextPlayer()
@@ -107,7 +129,6 @@ public class Round
             if (CheckActive(hand))
                 return hand;
         }
-
         return null;
     }
     public void GetUITick()
@@ -115,11 +136,13 @@ public class Round
         
     }
 
-    
-    // State Change Functions
+#endregion
+
+#region State Change Functions
     private void AwaitingBet()
     {
-        Status = GameStates.AwaitingBet;   
+        Status = GameStates.AwaitingBet;
+        
     }
     private void Initializing()
     {
@@ -127,8 +150,8 @@ public class Round
     }
     private void PlayersTurn()
     {
-        PlayerUpdate?.Invoke();
         Status = GameStates.PlayersTurn;
+        PlayerUpdate?.Invoke();
     }
     private void DealerTurn(int whenStand, int cardPerHit, int challengerScore, bool doStand, bool doStandOnWin, bool standsOnSoft)
     {
@@ -168,8 +191,9 @@ public class Round
     {
         
     }
-    
-    // Hand Interaction Functions
+#endregion
+
+#region Hand Interaction Functions
     private void HandInactive(Hand player)
     {
         player.Status = HandStatus.Inactive;
@@ -177,7 +201,6 @@ public class Round
     private void HandStand(Hand player)
     {
         player.Status = HandStatus.Stand;
-        PlayerUpdate?.Invoke();
     }
     private void HandActive(Hand player)
     {
@@ -187,20 +210,17 @@ public class Round
     {
         player.Status = HandStatus.Lose;
         HandToCollect?.Invoke(player, false);
-        PlayerUpdate?.Invoke();
     }
     private void HandDraw(Hand player)
     {
         player.Status = HandStatus.Draw;
         HandToCollect?.Invoke(player, false);
-        PlayerUpdate?.Invoke();
     }
 
     private void HandWin(Hand player, bool bj = false)
     {
         player.Status = HandStatus.Win;
         HandToCollect?.Invoke(player, bj);
-        PlayerUpdate?.Invoke();
     }
 
     private void RevealAllHands()
@@ -300,8 +320,9 @@ public class Round
             return true;
         return false;
     }
+#endregion
 
-    // Deck Interaction Functions
+#region Deck Interaction Functions
     private void UpdateShoe()
     {
         if (_shoe == null)
@@ -320,16 +341,20 @@ public class Round
         if (card == null)
         {
             ErrorRound(2);
+            InitiateFinalJudgements();
             return;
         }
         SendCardToHand(card, hand);
     }
-    private void DiscardCard()
+    private void DiscardCard(Card card)
     {
-        
+        if (_discards == null)
+            _discards = new Deck();
+        _discards.RecieveCard(card);
     }
+#endregion
 
-    // Game Logic Process Functions
+#region Game Logic Process Functions
     private void InitiateDrawCard(Hand hand, bool isStartingHand = false)
     {
         bool isDealer = (Dealer == hand);
@@ -339,6 +364,8 @@ public class Round
         if (isStartingHand)
         { 
             HandActive(hand);
+            hand.IsSplit = false;
+            hand.FirstMove = false;
             drawAmount  = isDealer ? _rules.DealerStartingCards : _rules.PlayerStartingCards;
             hiddenCount = isDealer ? _rules.DealerStartingHiddenCards : _rules.PlayerStartingHiddenCards;
         }
@@ -354,13 +381,13 @@ public class Round
     }
     private void InitializeNewRound()
     {
+        Status = GameStates.Initializng;
         UpdateShoe();
         Dealer.Clear();
         Dealer.Status = HandStatus.Active;
         foreach (Hand player in Players)
         {
             player.Clear();
-            HandActive(player);
             InitiateStartingHand(player);
         }
         InitiateStartingHand(Dealer);
@@ -535,10 +562,10 @@ public class Round
     {
         if(Status != GameStates.DealersTurn)
             RevealAllHands();
-        Status = GameStates.Results;
         int dealerScore = Dealer.GetScore(true);
         bool dealerBust = dealerScore > _rules.BustNumber;
-
+        Status = GameStates.Results;
+        
         foreach (var player in Players)
         {
             if (player.Status != HandStatus.Stand) continue;
@@ -558,7 +585,7 @@ public class Round
     {
         foreach (var player in Players)
         {
-            if (!CheckActive(player))
+            if (!CheckActive(player) || CheckStand(player))
                 continue;
             if (CheckBust(player))
             {
@@ -569,8 +596,10 @@ public class Round
             {
                 HandStand(player);
             }
-    }
-
+        }
+        
+        PlayerUpdate?.Invoke();
+        
         if (CheckAnyActivePlayer()) return;
         InitiateDealerTurn();
     }
@@ -584,6 +613,10 @@ public class Round
             Debug.Log("It's not player's turn!");
         if (errorCode == 2)
             Debug.Log("No more cards to draw!");
+        if (errorCode == 3)
+            Debug.Log("You can only do that on your first move!");
+        if (errorCode == 4)
+            Debug.Log("Not enough Balance!");
     }
     private void CauseUITick()
     {
@@ -593,6 +626,6 @@ public class Round
     {
         
     }
-    
+#endregion
 
 }

@@ -11,8 +11,9 @@ public class TableUI : MonoBehaviour
     [SerializeField] private GameObject containerPrefab;
     [SerializeField] private GameObject potPrefab;
     [SerializeField] private CardSprites cardSprites;
-    [SerializeField] private string cardAnchorsName = "cardAnchors";
+    [SerializeField] private string cardAnchorsName = "cardGroup";
     [SerializeField] private string potTextName = "potText";
+    [SerializeField] private string potAnchorName = "potAnchor";
     [SerializeField] private string countTextName = "countText";
     [SerializeField] private Canvas canvas;
     [SerializeField] private List<Vector2> playerPositions;
@@ -108,6 +109,22 @@ public class TableUI : MonoBehaviour
         // Counts and Pot here
         TMP_Text pPotText = FindText(seat.Root, potTextName);
         TMP_Text pCountText = FindText(seat.Root, countTextName);
+        GameObject pPotAnchor = seat.Root.transform.Find(potAnchorName).gameObject;
+        if (player.Status == HandStatus.Active)
+            pCountText.color = Color.white;
+        else if  (player.Status == HandStatus.Stand)
+            pCountText.color = Color.lightGray;
+        else if (player.Status == HandStatus.Lose)
+            pCountText.color = Color.red;
+        else if  (player.Status == HandStatus.Win)
+            pCountText.color = Color.green;
+        else if (player.Status == HandStatus.Draw)
+            pCountText.color = Color.yellow;
+        
+        if (_table.SelectedPlayer == player && 
+            _table.SelectedPlayer.Status == HandStatus.Active)
+            pCountText.color = Color.deepSkyBlue;
+        
         if (pPotText != null)
         {
             if (player.Pot.Count == 0)
@@ -116,6 +133,7 @@ public class TableUI : MonoBehaviour
                 if (seat.PotChip != null)
                 {
                     Destroy(seat.PotChip);
+                    pPotAnchor.SetActive(false);
                     seat.PotChip = null;
                 }
             }
@@ -124,8 +142,8 @@ public class TableUI : MonoBehaviour
                 pPotText.text = player.Pot.Count.ToString();
                 if (seat.PotChip == null)
                 {
-                    seat.PotChip = Instantiate(potPrefab, seat.Root.transform);
-                    seat.PotChip.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, -160);
+                    seat.PotChip = Instantiate(potPrefab, seat.Root.transform.Find(potAnchorName));
+                    pPotAnchor.SetActive(true);
                 }
             }
         }
@@ -133,8 +151,9 @@ public class TableUI : MonoBehaviour
         {
             if(player.GetScore() == 0)
                 pCountText.text = "";
-            else
+            else 
                 pCountText.text = player.GetScore().ToString();
+            
         }
     }
     TMP_Text FindText(GameObject root, string objectName)
