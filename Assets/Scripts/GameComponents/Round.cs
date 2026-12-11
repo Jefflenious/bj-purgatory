@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Dynamic;
+using JetBrains.Annotations;
 using UnityEditor.PackageManager;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
@@ -21,7 +22,7 @@ public class Round
 #region Private References
     private Deck _shoe;
     private Deck _discards;
-    private BlackjackRules _rules;
+    private Rules _rules;
 #endregion
 
 #region Action Queue System
@@ -40,9 +41,9 @@ public class Round
 #endregion
 
 #region Construction
-    public Round(BlackjackRules rules, List<Hand> players, Hand dealer)
+    public Round(List<Hand> players, Hand dealer, [CanBeNull] Rules rules)
     {
-        PushNewRules(rules);
+        _rules = rules != null?  rules : GameCore.DefaultRules();
         Players = players;
         Dealer = dealer;
         _shoe = new Deck();
@@ -112,7 +113,7 @@ public class Round
         
         Status = GameStates.AwaitingBet;
     }
-    public void PushNewRules(BlackjackRules rules)
+    public void PushNewRules(Rules rules)
     {
         _rules = rules;
     }

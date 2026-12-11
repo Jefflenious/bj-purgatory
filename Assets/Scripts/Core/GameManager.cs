@@ -1,3 +1,4 @@
+using System;
 using Unity.VisualScripting;
 using System.Collections.Generic;
 using NUnit.Framework;
@@ -5,22 +6,36 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    [SerializeField] private BlackjackRules rules = new BlackjackRules();
     private BankManager _banker;
     private List<TableManager> _tables;
     private TableManager _selectedtable;
     [SerializeField] private UIMaster _ui;
+    [SerializeField] private GameCore _gameCore;
+    [SerializeField] private RunManager _runManager;
+
+    private void Awake()
+    {
+        if (_gameCore == null)
+        {
+            _gameCore = new GameObject("GameCore").AddComponent<GameCore>();
+        }
+        else
+            _gameCore = FindAnyObjectByType(typeof(GameCore)) as GameCore;
+    }
+
     void Start()
     {
         _tables = new List<TableManager>();
-        TableManager whitetable = new TableManager(ChipType.White, rules);
+        TableManager whitetable = new TableManager(ChipColor.White);
         _tables.Add(whitetable);
         _selectedtable = _tables[0];
         _banker = new BankManager();
-        _banker.CreateTokens(100, ChipType.White);
+        _banker.CreateTokens(100, ChipColor.White);
+        _runManager = new RunManager(_banker, _gameCore);
         _ui.InitiateUI(_banker, _selectedtable);
         _selectedtable.CallBank += _banker.Called;
-        _ui.PlayerSeatClicked += OnSeatClicked;
+        _ui.PlayerHandClicked += OnHandClicked;
+        _ui.ShopItemClicked += ShopItemClicked;
     }
 
     void Update()
@@ -76,12 +91,15 @@ public class GameManager : MonoBehaviour
         _selectedtable.RemoveAllBets();
     }
     
-    private void OnSeatClicked(int playerIndex)
+    private void OnHandClicked(Hand playerHand)
     {
-        _selectedtable.GetClick(playerIndex);
+        _selectedtable.GetClick(playerHand);
     }
-    
-    
+
+    private void ShopItemClicked(Upgrade upgrade)
+    {
+        _runManager.BuyShopUpgrade(_selectedtable.Table ,upgrade);
+    }
 
     public void PullTableUpdates()
     {

@@ -7,20 +7,24 @@ public class TableManager
 {
     public event System.Action TableUpdate;
     public event BankManager.BankCallHandler CallBank;
-    
-    public ChipType TableColor;
+
+    public Table Table;
+    public ChipColor TableColor;
     public Round GameInstance;
     public List<Hand> Players;
+    public List<Hand> ActivePlayers;
     public Hand Dealer;
     public List<Chip> Pot;
-    public BlackjackRules rules;
     public Hand SelectedPlayer;
     public int CurrentBet = 1;
     public int BetCap = 500;
 
-    public TableManager(ChipType color, BlackjackRules r) // HOMELESS SHIT, MAKE CODES LATER
+    public TableManager(ChipColor color, Rules r = null) // HOMELESS SHIT, MAKE CODES LATER
     {
-        rules = r;
+        if (Table == null)
+        {
+            GameCore.GetTable(ChipColor.White, 0);
+        }
         TableColor = color;
         Players = new List<Hand>();
         for (int i = 0; i < 3; i++)
@@ -28,10 +32,12 @@ public class TableManager
             Players.Add(new Hand());
         }
         Dealer = new Hand();
-        GameInstance = new Round(rules, Players, Dealer);
+        GameInstance = new Round(Players, Dealer, null);
+        Table = GameCore.GetTable(ChipColor.White, 0);
         SelectedPlayer = Players[0];
         GameInstance.HandToCollect += CollectHand;
         GameInstance.PlayerUpdate += UpdatePlayer;
+        Table.RulesUpdated += UpdateRules;
     }
 
     // Queue Section
@@ -191,17 +197,23 @@ public class TableManager
         TableUpdate?.Invoke();
     }
 
-    public void GetClick(int index)
+    public void GetClick(Hand playerHand)
     {
         if (GameInstance.Status == GameStates.AwaitingBet)
         {
-            PlaceBet(Players[index]);
+            PlaceBet(playerHand);
         }
-        else if (GameInstance.Status == GameStates.PlayersTurn && Players[index].Status == HandStatus.Active)
+        else if (GameInstance.Status == GameStates.PlayersTurn 
+                 && playerHand.Status == HandStatus.Active)
         {
-            SelectPlayer(Players[index]);
+            SelectPlayer(playerHand);
         }
         TableUpdate?.Invoke();
+    }
+
+    public void UpdateRules()
+    {
+        GameInstance.PushNewRules(Table.Rules);
     }
 
     public void CollectHand(Hand player, bool isItBlackjack)
@@ -210,20 +222,20 @@ public class TableManager
         List<Chip> pot = player.Pot;
         float multiplier;
         if (player.Status == HandStatus.Win && isItBlackjack)
-            multiplier = rules.BlackjackWinPayout;
+            multiplier = Table.Rules.BlackjackWinPayout;
         else if (player.Status == HandStatus.Win)
-            multiplier = rules.NormalWinPayout;
+            multiplier = Table.Rules.NormalWinPayout;
         else if (player.Status == HandStatus.Lose)
-            multiplier = rules.LossPayout;
+            multiplier = Table.Rules.LossPayout;
         else if (player.Status == HandStatus.Draw)
-            multiplier = rules.PushPayout;
+            multiplier = Table.Rules.PushPayout;
         else
             multiplier = 0;
         
         // Then send it to ChipProcessor
         pot = ProcessChips(pot, multiplier);
 
-        if (player.WinStreak < rules.WinStreakQuota)
+        if (player.WinStreak < Table.Rules.WinStreakQuota)
             player.Pot = pot;
         else
         {
@@ -243,7 +255,7 @@ public class TableManager
         {
             int copies = Mathf.RoundToInt(multiplier);
             for (int i = 0; i < copies; i++)
-                result.Add(new Chip(chip.Type));
+                result.Add(new Chip(chip.Color));
         }
         return result;
     }

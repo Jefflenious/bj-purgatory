@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 457100b5fcd747849aeecc2950947ad9, type: 3}
+  m_Name: BaseRules
+  m_EditorClassIdentifier: Assembly-CSharp::Rules
+  DeckAmount: 4
+  DeckShuffle: 1
+  NormalWinPayout: 2
+  BlackjackWinPayout: 2.5
+  PushPayout: 1
+  LossPayout: 0
+  LoserTaxPercent: 0.2
+  LoserTaxQuota: 1
+  WinStreakQuota: 0
+  PlayerStartingCards: 2
+  DealerStartingCards: 2
+  PlayerStartingHiddenCards: 0
+  DealerStartingHiddenCards: 1
+  DealerBlackjackInstaShow: 1
+  PlayerBlackjackTriggerWin: 1
+  DealerBlackjackNoContest: 0
+  PlayerBlackjackNoContest: 0
+  PlayerBlackjackForAll: 0
+  PlayerDrawPerHit: 1
+  CanDouble: 1
+  CanSplit: 1
+  CanDoubleAfterSplit: 1
+  BustNumber: 21
+  DealerCantBust: 0
+  BlackjackOnly: 0
+  BustNumberOnly: 0
+  DealerDrawPerHit: 1
+  DealerStandsOn: 17
+  DealerStandsOnSoft: 0
+  DealerIgnoresStandLimit: 0
+  DealerStandsOnWin: 0
+  DrawDelay: 0.4
+  ActionDelay: 0.2

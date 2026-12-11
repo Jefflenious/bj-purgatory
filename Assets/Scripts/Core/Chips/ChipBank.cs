@@ -3,14 +3,14 @@ using System.Collections.Generic;
 public class ChipBank
 {
     public List<Chip> Chips;
-    public ChipType BankType;
+    public ChipColor BankColor;
 
     public ChipBank(Chip chip)
-        {Chips = new List<Chip>(); BankType = chip.Type;}
+        {Chips = new List<Chip>(); BankColor = chip.Color;}
     public bool getChips(List<Chip> incomingchips)
         {
         foreach (Chip c in incomingchips)
-            if (c.Type != BankType) return false;
+            if (c.Color != BankColor) return false;
         Chips.AddRange(incomingchips);
         return true;
         }

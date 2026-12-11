@@ -1,11 +1,13 @@
 using System;
+using UnityEngine;
 
 public enum HardOrSoft {Soft, Hard}
 
-[Serializable]
-public class BlackjackRules
+[CreateAssetMenu(fileName = "Rules", menuName = "Core/Rules")]
+public class Rules : ScriptableObject
 {
-    // Game Rules
+    
+    [Header("General Settings")]
     public int DeckAmount = 4;
     public bool DeckShuffle = true;
     public float NormalWinPayout = 2f;
@@ -16,44 +18,39 @@ public class BlackjackRules
     public int LoserTaxQuota = 1;
     public int WinStreakQuota = 0;
 
-
-    // Round Start Rules
+    [Header("Start Settings")]
     public int PlayerStartingCards = 2;
     public int DealerStartingCards = 2;
     public int PlayerStartingHiddenCards = 0;
     public int DealerStartingHiddenCards = 1;
 
-
-    // Blackjack Exception Rules
+    [Header("Blackjack Settings")]
     public bool DealerBlackjackInstaShow = true;
     public bool PlayerBlackjackTriggerWin = true;
     public bool DealerBlackjackNoContest = false;
     public bool PlayerBlackjackNoContest = false;
     public bool PlayerBlackjackForAll    = false;
 
-
-    // Player Rules
+    [Header("Player Settings")]
     public int PlayerDrawPerHit = 1;
     public bool CanDouble = true;
     public bool CanSplit = true;
     public bool CanDoubleAfterSplit = true;
-
-
-    // Win Condition Rules
+    
+    [Header("Win Condition Settings")]
     public int BustNumber = 21;
     public bool DealerCantBust = false;
     public bool BlackjackOnly = false;
     public bool BustNumberOnly = false;
-
-
-    // Dealer Rules
+    
+    [Header("Dealer Settings")]
     public int DealerDrawPerHit = 1;
     public int DealerStandsOn = 17;
     public bool DealerStandsOnSoft = false;
     public bool DealerIgnoresStandLimit = false;
     public bool DealerStandsOnWin = false;
     
-    // Speed Rules
+    [Header("Speed Settings")]
     public float DrawDelay = 0.4f;
     public float ActionDelay = 0.2f;
 }
