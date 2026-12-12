@@ -30,9 +30,16 @@ public class Hand
     {
         Cards.Add(card);
     }
-    public void LoseCard(Card card)
+    public Card LoseCard(Card card)
     {
         Cards.Remove(card);
+        return card;
+    }
+    public Card LoseCard(int index)
+    {
+        Card card = Cards[index];
+        Cards.Remove(card);
+        return card;
     }
     public void Clear()
     {
