@@ -1,8 +1,10 @@
+using System;
 using System.Collections.Generic;
+using System.Dynamic;
 using UnityEngine;
-
 public enum HandOutcome { None, Win, Blackjack, Lose, Draw }
-public enum HandState { Inactive, Active, Stand, Bust}
+public enum HandState { Inactive, Active, Stand, Bust }
+
 public class Hand
 {
     #region Variables & Construct
@@ -17,6 +19,7 @@ public class Hand
     public bool FirstMove;
     public bool IsSplit;
     public bool IsDealer;
+    public event Action<Hand> Changed;
 
     public Hand()
     {
@@ -29,16 +32,19 @@ public class Hand
     public void GetCard(Card card)
     {
         Cards.Add(card);
+        Changed?.Invoke(this);
     }
     public Card LoseCard(Card card)
     {
-        Cards.Remove(card);
+        if(Cards.Remove(card))
+            Changed?.Invoke(this);
         return card;
     }
     public Card LoseCard(int index)
     {
         Card card = Cards[index];
-        Cards.Remove(card);
+        Cards.RemoveAt(index);
+        Changed?.Invoke(this);
         return card;
     }
     public void Clear()
